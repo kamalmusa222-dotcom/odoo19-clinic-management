@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_clinic" model="ir.module.category">
+        <field name="name">Clinic</field>
+        <field name="sequence">29</field>
+    </record>
+    <record id="res_groups_privilege_clinic" model="res.groups.privilege">
+        <field name="name">Clinic</field>
+        <field name="category_id" ref="module_category_clinic"/>
+    </record>
+
+    <record id="group_clinic_receptionist" model="res.groups">
+        <field name="name">Receptionist</field>
+        <field name="sequence">10</field>
+        <field name="privilege_id" ref="res_groups_privilege_clinic"/>
+        <field name="implied_ids" eval="[(4, ref('account.group_account_invoice'))]"/>
+        <field name="comment">Registers patients, books appointments, checks patients in and collects payments. Cannot read clinical notes.</field>
+    </record>
+    <record id="group_clinic_nurse" model="res.groups">
+        <field name="name">Nurse / Lab Technician</field>
+        <field name="sequence">20</field>
+        <field name="privilege_id" ref="res_groups_privilege_clinic"/>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_receptionist'))]"/>
+        <field name="comment">Records vital signs, collects samples and enters lab results for all patients.</field>
+    </record>
+    <record id="group_clinic_doctor" model="res.groups">
+        <field name="name">Doctor</field>
+        <field name="sequence">30</field>
+        <field name="privilege_id" ref="res_groups_privilege_clinic"/>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_receptionist'))]"/>
+        <field name="comment">Consults, diagnoses, prescribes and issues sick leaves. Sees only the medical records of own patients.</field>
+    </record>
+    <record id="group_clinic_accountant" model="res.groups">
+        <field name="name">Clinic Accountant</field>
+        <field name="sequence">40</field>
+        <field name="privilege_id" ref="res_groups_privilege_clinic"/>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_receptionist'))]"/>
+        <field name="comment">Manages insurance policies and claims.</field>
+    </record>
+    <record id="group_clinic_manager" model="res.groups">
+        <field name="name">Clinic Manager</field>
+        <field name="sequence">50</field>
+        <field name="privilege_id" ref="res_groups_privilege_clinic"/>
+        <field name="implied_ids" eval="[(4, ref('group_clinic_nurse')), (4, ref('group_clinic_doctor')), (4, ref('group_clinic_accountant'))]"/>
+        <field name="user_ids" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+        <field name="comment">Full access: all medical records, configuration and settings.</field>
+    </record>
+
+    <!-- Doctors see the medical records of their own patients only -->
+    <record id="rule_encounter_doctor" model="ir.rule">
+        <field name="name">Visit: own patients (doctor)</field>
+        <field name="model_id" ref="model_clinic_encounter"/>
+        <field name="domain_force">['|', ('doctor_user_id', '=', user.id), ('patient_id.appointment_ids.doctor_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_doctor'))]"/>
+    </record>
+    <record id="rule_prescription_doctor" model="ir.rule">
+        <field name="name">Prescription: own patients (doctor)</field>
+        <field name="model_id" ref="model_clinic_prescription"/>
+        <field name="domain_force">['|', ('doctor_user_id', '=', user.id), ('patient_id.appointment_ids.doctor_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_doctor'))]"/>
+    </record>
+    <record id="rule_lab_doctor" model="ir.rule">
+        <field name="name">Lab request: own patients (doctor)</field>
+        <field name="model_id" ref="model_clinic_lab_request"/>
+        <field name="domain_force">['|', ('doctor_user_id', '=', user.id), ('patient_id.appointment_ids.doctor_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_doctor'))]"/>
+    </record>
+    <record id="rule_certificate_doctor" model="ir.rule">
+        <field name="name">Certificate: own patients (doctor)</field>
+        <field name="model_id" ref="model_clinic_certificate"/>
+        <field name="domain_force">['|', ('doctor_user_id', '=', user.id), ('patient_id.appointment_ids.doctor_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_doctor'))]"/>
+    </record>
+    <record id="rule_diagnosis_doctor" model="ir.rule">
+        <field name="name">Diagnosis: own patients (doctor)</field>
+        <field name="model_id" ref="model_clinic_encounter_diagnosis"/>
+        <field name="domain_force">['|', ('encounter_id.doctor_user_id', '=', user.id), ('patient_id.appointment_ids.doctor_user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_doctor'))]"/>
+    </record>
+    <record id="rule_encounter_manager" model="ir.rule">
+        <field name="name">Visit: all (manager)</field>
+        <field name="model_id" ref="model_clinic_encounter"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_manager'))]"/>
+    </record>
+    <record id="rule_prescription_manager" model="ir.rule">
+        <field name="name">Prescription: all (manager)</field>
+        <field name="model_id" ref="model_clinic_prescription"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_manager'))]"/>
+    </record>
+    <record id="rule_lab_manager" model="ir.rule">
+        <field name="name">Lab request: all (manager)</field>
+        <field name="model_id" ref="model_clinic_lab_request"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_manager'))]"/>
+    </record>
+    <record id="rule_certificate_manager" model="ir.rule">
+        <field name="name">Certificate: all (manager)</field>
+        <field name="model_id" ref="model_clinic_certificate"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_manager'))]"/>
+    </record>
+    <record id="rule_diagnosis_manager" model="ir.rule">
+        <field name="name">Diagnosis: all (manager)</field>
+        <field name="model_id" ref="model_clinic_encounter_diagnosis"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_clinic_manager'))]"/>
+    </record>
+
+    <!-- Multi-company -->
+    <record id="rule_appointment_company" model="ir.rule">
+        <field name="name">Appointment: multi-company</field>
+        <field name="model_id" ref="model_clinic_appointment"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_encounter_company" model="ir.rule">
+        <field name="name">Visit: multi-company</field>
+        <field name="model_id" ref="model_clinic_encounter"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_prescription_company" model="ir.rule">
+        <field name="name">Prescription: multi-company</field>
+        <field name="model_id" ref="model_clinic_prescription"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_lab_company" model="ir.rule">
+        <field name="name">Lab request: multi-company</field>
+        <field name="model_id" ref="model_clinic_lab_request"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_certificate_company" model="ir.rule">
+        <field name="name">Certificate: multi-company</field>
+        <field name="model_id" ref="model_clinic_certificate"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_claim_company" model="ir.rule">
+        <field name="name">Claim: multi-company</field>
+        <field name="model_id" ref="model_clinic_insurance_claim"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_doctor_company" model="ir.rule">
+        <field name="name">Doctor: multi-company</field>
+        <field name="model_id" ref="model_clinic_doctor"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_patient_company" model="ir.rule">
+        <field name="name">Patient: multi-company</field>
+        <field name="model_id" ref="model_clinic_patient"/>
+        <field name="domain_force">['|', ('clinic_company_id', '=', False), ('clinic_company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_clinic_lab_request_form" model="ir.ui.view">
+        <field name="name">clinic.lab.request.form</field>
+        <field name="model">clinic.lab.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_request" type="object" string="Send Request" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_collect_sample" type="object" string="Sample Collected" class="btn-primary"
+                            invisible="state != 'requested' or category != 'lab'" groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor"/>
+                    <button name="action_start" type="object" string="Start" class="btn-primary"
+                            invisible="not (state == 'sample' or (state == 'requested' and category == 'radiology'))" groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor"/>
+                    <button name="action_done" type="object" string="Validate Results" class="btn-primary"
+                            invisible="state not in ('requested', 'sample', 'in_progress')" groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor"/>
+                    <button name="%(clinic_management.action_report_clinic_lab)d" type="action" string="Print" icon="fa-print" invisible="state != 'done'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state in ('done', 'cancel')"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" invisible="state != 'cancel'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,requested,sample,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                        <field name="priority" widget="priority"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category" readonly="state != 'draft'"/>
+                            <field name="patient_id" readonly="state != 'draft'"/>
+                            <field name="doctor_id" readonly="state != 'draft'"/>
+                            <field name="encounter_id" readonly="state != 'draft'" domain="[('patient_id', '=', patient_id)]"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="sample_time" invisible="not sample_time"/>
+                            <field name="result_date" invisible="not result_date"/>
+                            <field name="technician_id" invisible="not technician_id"/>
+                            <field name="portal_visible"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="clinical_info" placeholder="Clinical information for the lab / radiologist..." readonly="state != 'draft'"/>
+                    <notebook>
+                        <page string="Tests &amp; Results" name="tests">
+                            <field name="line_ids" readonly="state in ('done', 'cancel')">
+                                <list editable="bottom" decoration-danger="flag in ('high', 'low', 'abnormal')" decoration-success="flag == 'normal'">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="test_id" domain="[('category', '=', parent.category)]"/>
+                                    <field name="result"/>
+                                    <field name="unit"/>
+                                    <field name="normal_range"/>
+                                    <field name="flag" widget="badge" decoration-danger="flag in ('high', 'low', 'abnormal')" decoration-success="flag == 'normal'"/>
+                                    <field name="note" optional="hide"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Report &amp; Files" name="report">
+                            <field name="report" readonly="state in ('done', 'cancel')" placeholder="Report / radiologist impression..."/>
+                            <field name="attachment_ids" widget="many2many_binary"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_clinic_lab_request_list" model="ir.ui.view">
+        <field name="name">clinic.lab.request.list</field>
+        <field name="model">clinic.lab.request</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'" decoration-bf="priority != '0'">
+                <field name="priority" widget="priority" optional="show"/>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="category"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="abnormal_count" string="Abnormal" optional="show"/>
+                <field name="state" widget="badge" decoration-warning="state in ('requested', 'sample', 'in_progress')" decoration-success="state == 'done'"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_clinic_lab_request_kanban" model="ir.ui.view">
+        <field name="name">clinic.lab.request.kanban</field>
+        <field name="model">clinic.lab.request</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="0" group_create="0" records_draggable="0">
+                <templates>
+                    <t t-name="card">
+                        <div class="d-flex justify-content-between">
+                            <field name="name" class="fw-bold"/>
+                            <field name="priority" widget="priority"/>
+                        </div>
+                        <field name="patient_id"/>
+                        <field name="category" class="text-muted small"/>
+                        <field name="date" class="small"/>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_clinic_lab_request_search" model="ir.ui.view">
+        <field name="name">clinic.lab.request.search</field>
+        <field name="model">clinic.lab.request</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <filter name="lab" string="Laboratory" domain="[('category', '=', 'lab')]"/>
+                <filter name="radiology" string="Radiology" domain="[('category', '=', 'radiology')]"/>
+                <separator/>
+                <filter name="pending" string="Pending" domain="[('state', 'in', ('requested', 'sample', 'in_progress'))]"/>
+                <filter name="urgent" string="Urgent" domain="[('priority', '!=', '0')]"/>
+                <filter name="abnormal" string="Abnormal Results" domain="[('abnormal_count', '&gt;', 0)]"/>
+                <filter name="filter_date" string="Date" date="date"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_clinic_lab_request" model="ir.actions.act_window">
+        <field name="name">Lab &amp; Radiology</field>
+        <field name="res_model">clinic.lab.request</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="context">{'search_default_pending': 1}</field>
+    </record>
+</odoo>

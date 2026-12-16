@@ -1,0 +1,684 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="service_type_consultation" model="clinic.service.type">
+        <field name="name">Consultation</field>
+        <field name="code">consultation</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="service_type_follow_up" model="clinic.service.type">
+        <field name="name">Follow-up</field>
+        <field name="code">follow_up</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="service_type_procedure" model="clinic.service.type">
+        <field name="name">Procedure</field>
+        <field name="code">procedure</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="service_type_lab" model="clinic.service.type">
+        <field name="name">Laboratory</field>
+        <field name="code">lab</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="service_type_radiology" model="clinic.service.type">
+        <field name="name">Radiology</field>
+        <field name="code">radiology</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="service_type_medicine" model="clinic.service.type">
+        <field name="name">Medicine</field>
+        <field name="code">medicine</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="service_type_package" model="clinic.service.type">
+        <field name="name">Treatment Package</field>
+        <field name="code">package</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="service_type_other" model="clinic.service.type">
+        <field name="name">Other</field>
+        <field name="code">other</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="specialty_general" model="clinic.specialty">
+        <field name="name">General Medicine</field>
+        <field name="code">GENERAL</field>
+        <field name="icon">fa-user-md</field>
+        <field name="sequence">10</field>
+        <field name="color">1</field>
+    </record>
+    <record id="specialty_internal" model="clinic.specialty">
+        <field name="name">Internal Medicine</field>
+        <field name="code">INTERNAL</field>
+        <field name="icon">fa-heartbeat</field>
+        <field name="sequence">20</field>
+        <field name="color">2</field>
+    </record>
+    <record id="specialty_pediatrics" model="clinic.specialty">
+        <field name="name">Pediatrics</field>
+        <field name="code">PEDIATRICS</field>
+        <field name="icon">fa-child</field>
+        <field name="sequence">30</field>
+        <field name="color">3</field>
+    </record>
+    <record id="specialty_obgyn" model="clinic.specialty">
+        <field name="name">Obstetrics &amp; Gynecology</field>
+        <field name="code">OBGYN</field>
+        <field name="icon">fa-female</field>
+        <field name="sequence">40</field>
+        <field name="color">4</field>
+    </record>
+    <record id="specialty_dental" model="clinic.specialty">
+        <field name="name">Dentistry</field>
+        <field name="code">DENTAL</field>
+        <field name="icon">fa-smile-o</field>
+        <field name="sequence">50</field>
+        <field name="color">5</field>
+    </record>
+    <record id="specialty_derma" model="clinic.specialty">
+        <field name="name">Dermatology</field>
+        <field name="code">DERMA</field>
+        <field name="icon">fa-hand-paper-o</field>
+        <field name="sequence">60</field>
+        <field name="color">6</field>
+    </record>
+    <record id="specialty_ent" model="clinic.specialty">
+        <field name="name">ENT</field>
+        <field name="code">ENT</field>
+        <field name="icon">fa-deaf</field>
+        <field name="sequence">70</field>
+        <field name="color">7</field>
+    </record>
+    <record id="specialty_ortho" model="clinic.specialty">
+        <field name="name">Orthopedics</field>
+        <field name="code">ORTHO</field>
+        <field name="icon">fa-wheelchair</field>
+        <field name="sequence">80</field>
+        <field name="color">8</field>
+    </record>
+    <record id="specialty_ophtha" model="clinic.specialty">
+        <field name="name">Ophthalmology</field>
+        <field name="code">OPHTHA</field>
+        <field name="icon">fa-eye</field>
+        <field name="sequence">90</field>
+        <field name="color">9</field>
+    </record>
+    <record id="specialty_physio" model="clinic.specialty">
+        <field name="name">Physiotherapy</field>
+        <field name="code">PHYSIO</field>
+        <field name="icon">fa-universal-access</field>
+        <field name="sequence">100</field>
+        <field name="color">10</field>
+    </record>
+    <record id="specialty_psych" model="clinic.specialty">
+        <field name="name">Psychiatry</field>
+        <field name="code">PSYCH</field>
+        <field name="icon">fa-commenting-o</field>
+        <field name="sequence">110</field>
+        <field name="color">11</field>
+    </record>
+    <record id="specialty_nutrition" model="clinic.specialty">
+        <field name="name">Nutrition</field>
+        <field name="code">NUTRITION</field>
+        <field name="icon">fa-apple</field>
+        <field name="sequence">120</field>
+        <field name="color">1</field>
+    </record>
+    <record id="allergy_penicillin" model="clinic.allergy">
+        <field name="name">Penicillins</field>
+        <field name="category">drug</field>
+        <field name="keywords">penicillin, amoxicillin, ampicillin, augmentin, amoxil, cloxacillin</field>
+    </record>
+    <record id="allergy_cephalosporin" model="clinic.allergy">
+        <field name="name">Cephalosporins</field>
+        <field name="category">drug</field>
+        <field name="keywords">cef, cephalexin, ceftriaxone, cefuroxime, zinnat</field>
+    </record>
+    <record id="allergy_sulfa" model="clinic.allergy">
+        <field name="name">Sulfonamides</field>
+        <field name="category">drug</field>
+        <field name="keywords">sulfa, sulfamethoxazole, septrin, bactrim</field>
+    </record>
+    <record id="allergy_nsaid" model="clinic.allergy">
+        <field name="name">NSAIDs</field>
+        <field name="category">drug</field>
+        <field name="keywords">ibuprofen, brufen, diclofenac, voltaren, naproxen, aspirin, ketoprofen</field>
+    </record>
+    <record id="allergy_aspirin" model="clinic.allergy">
+        <field name="name">Aspirin</field>
+        <field name="category">drug</field>
+        <field name="keywords">aspirin, aspocid, acetylsalicylic</field>
+    </record>
+    <record id="allergy_codeine" model="clinic.allergy">
+        <field name="name">Opioids / Codeine</field>
+        <field name="category">drug</field>
+        <field name="keywords">codeine, tramadol, morphine</field>
+    </record>
+    <record id="allergy_macrolide" model="clinic.allergy">
+        <field name="name">Macrolides</field>
+        <field name="category">drug</field>
+        <field name="keywords">azithromycin, clarithromycin, erythromycin, zithromax, klacid</field>
+    </record>
+    <record id="allergy_quinolone" model="clinic.allergy">
+        <field name="name">Fluoroquinolones</field>
+        <field name="category">drug</field>
+        <field name="keywords">ciprofloxacin, levofloxacin, moxifloxacin, cipro, tavanic</field>
+    </record>
+    <record id="allergy_contrast" model="clinic.allergy">
+        <field name="name">Iodinated Contrast</field>
+        <field name="category">drug</field>
+        <field name="keywords">contrast, iodine, iohexol</field>
+    </record>
+    <record id="allergy_latex" model="clinic.allergy">
+        <field name="name">Latex</field>
+        <field name="category">environment</field>
+        <field name="keywords">latex</field>
+    </record>
+    <record id="allergy_peanut" model="clinic.allergy">
+        <field name="name">Peanuts</field>
+        <field name="category">food</field>
+        <field name="keywords">peanut</field>
+    </record>
+    <record id="allergy_egg" model="clinic.allergy">
+        <field name="name">Eggs</field>
+        <field name="category">food</field>
+        <field name="keywords">egg</field>
+    </record>
+    <record id="allergy_milk" model="clinic.allergy">
+        <field name="name">Cow milk protein</field>
+        <field name="category">food</field>
+        <field name="keywords">milk, lactose</field>
+    </record>
+    <record id="allergy_seafood" model="clinic.allergy">
+        <field name="name">Shellfish / Seafood</field>
+        <field name="category">food</field>
+        <field name="keywords">shellfish, shrimp</field>
+    </record>
+    <record id="allergy_dust" model="clinic.allergy">
+        <field name="name">Dust mites</field>
+        <field name="category">environment</field>
+        <field name="keywords">dust</field>
+    </record>
+    <record id="allergy_pollen" model="clinic.allergy">
+        <field name="name">Pollen</field>
+        <field name="category">environment</field>
+        <field name="keywords">pollen</field>
+    </record>
+    <record id="product_consultation_general" model="product.product">
+        <field name="name">General Consultation</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">consultation</field>
+        <field name="list_price">150</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_consultation_specialist" model="product.product">
+        <field name="name">Specialist Consultation</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">consultation</field>
+        <field name="list_price">250</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_consultation_consultant" model="product.product">
+        <field name="name">Consultant Consultation</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">consultation</field>
+        <field name="list_price">350</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_follow_up" model="product.product">
+        <field name="name">Follow-up Visit</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">follow_up</field>
+        <field name="list_price">75</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_tele_consultation" model="product.product">
+        <field name="name">Tele-consultation</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">consultation</field>
+        <field name="list_price">120</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_injection" model="product.product">
+        <field name="name">Injection Administration</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">procedure</field>
+        <field name="list_price">30</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_dressing" model="product.product">
+        <field name="name">Wound Dressing</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">procedure</field>
+        <field name="list_price">60</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_nebulizer" model="product.product">
+        <field name="name">Nebulizer Session</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">procedure</field>
+        <field name="list_price">50</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_ecg" model="product.product">
+        <field name="name">ECG</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">procedure</field>
+        <field name="list_price">80</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_suturing" model="product.product">
+        <field name="name">Suturing (minor)</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">procedure</field>
+        <field name="list_price">200</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_physio_session" model="product.product">
+        <field name="name">Physiotherapy Session</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">procedure</field>
+        <field name="list_price">180</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_cbc" model="product.product">
+        <field name="name">CBC</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">60</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_fbs" model="product.product">
+        <field name="name">Fasting Blood Sugar</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">25</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_hba1c" model="product.product">
+        <field name="name">HbA1c</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">90</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_lipid" model="product.product">
+        <field name="name">Lipid Profile</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">120</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_tsh" model="product.product">
+        <field name="name">TSH</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">80</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_creat" model="product.product">
+        <field name="name">Creatinine</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">35</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_alt" model="product.product">
+        <field name="name">ALT (SGPT)</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">35</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_vitd" model="product.product">
+        <field name="name">Vitamin D</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">150</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_urine" model="product.product">
+        <field name="name">Urine Analysis</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">40</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_crp" model="product.product">
+        <field name="name">CRP</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">60</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_ferritin" model="product.product">
+        <field name="name">Ferritin</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">90</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_lab_preg" model="product.product">
+        <field name="name">Pregnancy Test (β-hCG)</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">lab</field>
+        <field name="list_price">50</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_rad_chest" model="product.product">
+        <field name="name">Chest X-ray</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">radiology</field>
+        <field name="list_price">150</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_rad_abd_us" model="product.product">
+        <field name="name">Abdominal Ultrasound</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">radiology</field>
+        <field name="list_price">300</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_rad_pelvic_us" model="product.product">
+        <field name="name">Pelvic Ultrasound</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">radiology</field>
+        <field name="list_price">300</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_rad_knee" model="product.product">
+        <field name="name">Knee X-ray</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">radiology</field>
+        <field name="list_price">150</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="product_physio_package" model="product.product">
+        <field name="name">Physiotherapy Package (10 sessions)</field>
+        <field name="type">service</field>
+        <field name="clinic_service_type">package</field>
+        <field name="list_price">1500</field>
+        <field name="sale_ok" eval="True"/>
+        <field name="purchase_ok" eval="False"/>
+        <field name="taxes_id" eval="[(5, 0, 0)]"/>
+    </record>
+    <record id="lab_test_cbc" model="clinic.lab.test">
+        <field name="name">CBC</field>
+        <field name="code">CBC</field>
+        <field name="category">lab</field>
+        <field name="sequence">10</field>
+        <field name="sample_type">blood</field>
+        <field name="product_id" ref="product_lab_cbc"/>
+        <field name="normal_range_text">See report</field>
+    </record>
+    <record id="lab_test_hgb" model="clinic.lab.test">
+        <field name="name">Hemoglobin</field>
+        <field name="code">HGB</field>
+        <field name="category">lab</field>
+        <field name="sequence">20</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">g/dL</field>
+        <field name="range_min" eval="12"/>
+        <field name="range_max" eval="17.5"/>
+    </record>
+    <record id="lab_test_wbc" model="clinic.lab.test">
+        <field name="name">WBC</field>
+        <field name="code">WBC</field>
+        <field name="category">lab</field>
+        <field name="sequence">30</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">x10^9/L</field>
+        <field name="range_min" eval="4"/>
+        <field name="range_max" eval="11"/>
+    </record>
+    <record id="lab_test_plt" model="clinic.lab.test">
+        <field name="name">Platelets</field>
+        <field name="code">PLT</field>
+        <field name="category">lab</field>
+        <field name="sequence">40</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">x10^9/L</field>
+        <field name="range_min" eval="150"/>
+        <field name="range_max" eval="450"/>
+    </record>
+    <record id="lab_test_fbs" model="clinic.lab.test">
+        <field name="name">Fasting Blood Sugar</field>
+        <field name="code">FBS</field>
+        <field name="category">lab</field>
+        <field name="sequence">50</field>
+        <field name="sample_type">blood</field>
+        <field name="product_id" ref="product_lab_fbs"/>
+        <field name="unit">mg/dL</field>
+        <field name="range_min" eval="70"/>
+        <field name="range_max" eval="100"/>
+    </record>
+    <record id="lab_test_hba1c" model="clinic.lab.test">
+        <field name="name">HbA1c</field>
+        <field name="code">HBA1C</field>
+        <field name="category">lab</field>
+        <field name="sequence">60</field>
+        <field name="sample_type">blood</field>
+        <field name="product_id" ref="product_lab_hba1c"/>
+        <field name="unit">%</field>
+        <field name="range_min" eval="4"/>
+        <field name="range_max" eval="5.6"/>
+    </record>
+    <record id="lab_test_chol" model="clinic.lab.test">
+        <field name="name">Total Cholesterol</field>
+        <field name="code">CHOL</field>
+        <field name="category">lab</field>
+        <field name="sequence">70</field>
+        <field name="sample_type">blood</field>
+        <field name="product_id" ref="product_lab_lipid"/>
+        <field name="unit">mg/dL</field>
+        <field name="range_min" eval="0"/>
+        <field name="range_max" eval="200"/>
+    </record>
+    <record id="lab_test_ldl" model="clinic.lab.test">
+        <field name="name">LDL</field>
+        <field name="code">LDL</field>
+        <field name="category">lab</field>
+        <field name="sequence">80</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">mg/dL</field>
+        <field name="range_min" eval="0"/>
+        <field name="range_max" eval="100"/>
+    </record>
+    <record id="lab_test_hdl" model="clinic.lab.test">
+        <field name="name">HDL</field>
+        <field name="code">HDL</field>
+        <field name="category">lab</field>
+        <field name="sequence">90</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">mg/dL</field>
+        <field name="range_min" eval="40"/>
+        <field name="range_max" eval="100"/>
+    </record>
+    <record id="lab_test_tg" model="clinic.lab.test">
+        <field name="name">Triglycerides</field>
+        <field name="code">TG</field>
+        <field name="category">lab</field>
+        <field name="sequence">100</field>
+        <field name="sample_type">blood</field>
+        <field name="unit">mg/dL</field>
+        <field name="range_min" eval="0"/>
+        <field name="range_max" eval="150"/>
+    </record>
+    <record id="lab_test_tsh" model="clinic.lab.test">
+        <field name="name">TSH</field>
+        <field name="code">TSH</field>
+        <field name="category">lab</field>
+        <field name="sequence">110</field>
+        <field name="sample_type">blood</field>
+        <field name="product_id" ref="product_lab_tsh"/>
+        <field name="unit">mIU/L</field>
+        <field name="range_min" eval="0.4"/>
+        <field name="range_max" eval="4.0"/>
+    </record>
+    <record id="lab_test_creat" model="clinic.lab.test">
+        <field name="name">Creatinine</field>
+        <field name="code">CREAT</field>
+        <field name="category">lab</field>
+        <field name="sequence">120</field>
+        <field name="sample_type">blood</field>
+        <field name="product_id" ref="product_lab_creat"/>
+        <field name="unit">mg/dL</field>
+        <field name="range_min" eval="0.6"/>
+        <field name="range_max" eval="1.3"/>
+    </record>
+    <record id="lab_test_alt" model="clinic.lab.test">
+        <field name="name">ALT (SGPT)</field>
+        <field name="code">ALT</field>
+        <field name="category">lab</field>
+        <field name="sequence">130</field>
+        <field name="sample_type">blood</field>
+        <field name="product_id" ref="product_lab_alt"/>
+        <field name="unit">U/L</field>
+        <field name="range_min" eval="7"/>
+        <field name="range_max" eval="56"/>
+    </record>
+    <record id="lab_test_vitd" model="clinic.lab.test">
+        <field name="name">Vitamin D (25-OH)</field>
+        <field name="code">VITD</field>
+        <field name="category">lab</field>
+        <field name="sequence">140</field>
+        <field name="sample_type">blood</field>
+        <field name="product_id" ref="product_lab_vitd"/>
+        <field name="unit">ng/mL</field>
+        <field name="range_min" eval="30"/>
+        <field name="range_max" eval="100"/>
+    </record>
+    <record id="lab_test_crp" model="clinic.lab.test">
+        <field name="name">CRP</field>
+        <field name="code">CRP</field>
+        <field name="category">lab</field>
+        <field name="sequence">150</field>
+        <field name="sample_type">blood</field>
+        <field name="product_id" ref="product_lab_crp"/>
+        <field name="unit">mg/L</field>
+        <field name="range_min" eval="0"/>
+        <field name="range_max" eval="5"/>
+    </record>
+    <record id="lab_test_ferritin" model="clinic.lab.test">
+        <field name="name">Ferritin</field>
+        <field name="code">FERRITIN</field>
+        <field name="category">lab</field>
+        <field name="sequence">160</field>
+        <field name="sample_type">blood</field>
+        <field name="product_id" ref="product_lab_ferritin"/>
+        <field name="unit">ng/mL</field>
+        <field name="range_min" eval="20"/>
+        <field name="range_max" eval="250"/>
+    </record>
+    <record id="lab_test_urine" model="clinic.lab.test">
+        <field name="name">Urine Analysis</field>
+        <field name="code">URINE</field>
+        <field name="category">lab</field>
+        <field name="sequence">170</field>
+        <field name="sample_type">urine</field>
+        <field name="product_id" ref="product_lab_urine"/>
+        <field name="normal_range_text">See report</field>
+    </record>
+    <record id="lab_test_bhcg" model="clinic.lab.test">
+        <field name="name">Pregnancy Test (β-hCG)</field>
+        <field name="code">BHCG</field>
+        <field name="category">lab</field>
+        <field name="sequence">180</field>
+        <field name="sample_type">blood</field>
+        <field name="product_id" ref="product_lab_preg"/>
+        <field name="normal_range_text">Negative</field>
+    </record>
+    <record id="lab_test_xray_chest" model="clinic.lab.test">
+        <field name="name">Chest X-ray</field>
+        <field name="code">XRAY_CHEST</field>
+        <field name="category">radiology</field>
+        <field name="sequence">190</field>
+        <field name="sample_type">none</field>
+        <field name="product_id" ref="product_rad_chest"/>
+    </record>
+    <record id="lab_test_us_abd" model="clinic.lab.test">
+        <field name="name">Abdominal Ultrasound</field>
+        <field name="code">US_ABD</field>
+        <field name="category">radiology</field>
+        <field name="sequence">200</field>
+        <field name="sample_type">none</field>
+        <field name="product_id" ref="product_rad_abd_us"/>
+    </record>
+    <record id="lab_test_us_pelvic" model="clinic.lab.test">
+        <field name="name">Pelvic Ultrasound</field>
+        <field name="code">US_PELVIC</field>
+        <field name="category">radiology</field>
+        <field name="sequence">210</field>
+        <field name="sample_type">none</field>
+        <field name="product_id" ref="product_rad_pelvic_us"/>
+    </record>
+    <record id="lab_test_xray_knee" model="clinic.lab.test">
+        <field name="name">Knee X-ray</field>
+        <field name="code">XRAY_KNEE</field>
+        <field name="category">radiology</field>
+        <field name="sequence">220</field>
+        <field name="sample_type">none</field>
+        <field name="product_id" ref="product_rad_knee"/>
+    </record>
+    <record id="package_physio_10" model="clinic.package">
+        <field name="name">Physiotherapy - 10 sessions</field>
+        <field name="product_id" ref="product_physio_package"/>
+        <field name="service_product_ids" eval="[(6, 0, [ref('product_physio_session')])]"/>
+        <field name="sessions">10</field>
+        <field name="validity_months">4</field>
+    </record>
+</odoo>

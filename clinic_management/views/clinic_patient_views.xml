@@ -1,0 +1,263 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="patient_timeline" name="Patient medical timeline">
+        <div class="o_clinic_timeline">
+            <p t-if="not items" class="text-muted fst-italic">No completed visits yet.</p>
+            <div t-foreach="items" t-as="item" class="d-flex mb-3">
+                <div class="me-3 text-center" style="min-width: 90px;">
+                    <div class="fw-bold" t-out="item['date'] and item['date'].strftime('%Y-%m-%d')"/>
+                    <t t-set="badge_colors" t-value="{'encounter': 'text-bg-primary', 'prescription': 'text-bg-success', 'lab': 'text-bg-warning'}"/>
+                    <span t-att-class="'badge rounded-pill ' + badge_colors.get(item['kind'], 'text-bg-secondary')">
+                        <i t-attf-class="fa #{item['icon']}"/>
+                    </span>
+                </div>
+                <div class="border-start ps-3">
+                    <div class="fw-bold" t-out="item['title']"/>
+                    <div class="text-muted small" t-out="item['detail'] or ''"/>
+                </div>
+            </div>
+        </div>
+    </template>
+
+    <record id="view_clinic_patient_form" model="ir.ui.view">
+        <field name="name">clinic.patient.form</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_book_appointment" type="object" string="Book Appointment" class="btn-primary"/>
+                    <button name="action_check_eligibility" type="object" string="Check Eligibility (NPHIES)" invisible="not insurance_policy_id"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_appointments" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="appointment_count" widget="statinfo" string="Appointments"/>
+                        </button>
+                        <button name="action_view_encounters" type="object" class="oe_stat_button" icon="fa-stethoscope"
+                                groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor,clinic_management.group_clinic_accountant">
+                            <field name="encounter_count" widget="statinfo" string="Visits"/>
+                        </button>
+                        <button name="action_view_prescriptions" type="object" class="oe_stat_button" icon="fa-medkit"
+                                groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor">
+                            <field name="prescription_count" widget="statinfo" string="Prescriptions"/>
+                        </button>
+                        <button name="action_view_labs" type="object" class="oe_stat_button" icon="fa-flask">
+                            <field name="lab_count" widget="statinfo" string="Lab / X-ray"/>
+                        </button>
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-money">
+                            <field name="invoice_total_due" widget="statinfo" string="Due"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-danger mb-2" role="alert" invisible="not medical_alert">
+                        <i class="fa fa-exclamation-triangle me-1" title="Alert"/><field name="medical_alert" class="d-inline"/>
+                    </div>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <field name="file_no" class="text-muted"/>
+                        <h1><field name="name" placeholder="Patient full name" required="1"/></h1>
+                        <div class="d-flex gap-2">
+                            <field name="gender" placeholder="Gender"/>
+                            <field name="age_text" invisible="not birthdate" class="text-muted"/>
+                        </div>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="id_type"/>
+                            <field name="national_id"/>
+                            <field name="birthdate"/>
+                            <field name="nationality_id" options="{'no_create': True}"/>
+                            <field name="blood_type"/>
+                        </group>
+                        <group>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="primary_doctor_id"/>
+                            <field name="marital_status"/>
+                            <field name="occupation"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Medical History" name="medical">
+                            <group>
+                                <group>
+                                    <field name="allergy_ids" widget="many2many_tags" options="{'color_field': 'id'}"/>
+                                    <field name="allergy_notes" placeholder="Reactions, severity..."/>
+                                    <field name="chronic_icd_ids" widget="many2many_tags" domain="[('is_chronic', '=', True)]"/>
+                                    <field name="smoking"/>
+                                    <field name="is_pregnant" invisible="gender != 'female'"/>
+                                </group>
+                                <group>
+                                    <field name="current_medication"/>
+                                    <field name="surgical_history"/>
+                                    <field name="family_history"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Timeline" name="timeline"
+                              groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor">
+                            <field name="timeline_html" readonly="1" nolabel="1"/>
+                        </page>
+                        <page string="Insurance" name="insurance">
+                            <group>
+                                <group>
+                                    <field name="insurance_policy_id"/>
+                                    <field name="insurance_member_no"/>
+                                    <field name="insurance_expiry"/>
+                                </group>
+                                <group>
+                                    <field name="insurance_valid" widget="boolean" readonly="1"/>
+                                    <field name="eligibility_state" widget="badge" decoration-success="eligibility_state == 'eligible'" decoration-danger="eligibility_state == 'not_eligible'"/>
+                                    <field name="eligibility_date"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Packages" name="packages">
+                            <field name="subscription_ids" context="{'default_patient_id': id}">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="package_id"/>
+                                    <field name="date_end"/>
+                                    <field name="sessions_used"/>
+                                    <field name="sessions_left"/>
+                                    <field name="progress" widget="progressbar"/>
+                                    <field name="state" widget="badge"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Contact" name="contact">
+                            <group>
+                                <group>
+                                    <label for="street" string="Address"/>
+                                    <div class="o_address_format">
+                                        <field name="street" placeholder="Street..." class="o_address_street"/>
+                                        <field name="city" placeholder="City" class="o_address_city"/>
+                                        <field name="zip" placeholder="ZIP" class="o_address_zip"/>
+                                        <field name="country_id" placeholder="Country" class="o_address_country" options="{'no_create': True}"/>
+                                    </div>
+                                    <field name="lang"/>
+                                </group>
+                                <group>
+                                    <field name="emergency_contact"/>
+                                    <field name="emergency_phone" widget="phone"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_clinic_patient_list" model="ir.ui.view">
+        <field name="name">clinic.patient.list</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="file_no"/>
+                <field name="name"/>
+                <field name="national_id"/>
+                <field name="phone"/>
+                <field name="gender" optional="show"/>
+                <field name="age" optional="show"/>
+                <field name="insurance_policy_id" optional="show"/>
+                <field name="last_visit_date" optional="show"/>
+                <field name="medical_alert" optional="hide" decoration-danger="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_clinic_patient_kanban" model="ir.ui.view">
+        <field name="name">clinic.patient.kanban</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="me-2">
+                            <field name="avatar_128" widget="image" options="{'img_class': 'rounded-circle', 'size': [56, 56]}"/>
+                        </aside>
+                        <main>
+                            <field name="name" class="fw-bold"/>
+                            <field name="file_no" class="text-muted small"/>
+                            <div class="small"><field name="phone"/></div>
+                            <div class="text-danger small" t-if="record.medical_alert.raw_value"><i class="fa fa-exclamation-triangle me-1" title="Alert"/><field name="medical_alert"/></div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_clinic_patient_search" model="ir.ui.view">
+        <field name="name">clinic.patient.search</field>
+        <field name="model">clinic.patient</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name" filter_domain="['|', '|', '|', ('name', 'ilike', self), ('file_no', 'ilike', self), ('national_id', 'ilike', self), ('phone', 'ilike', self)]"/>
+                <field name="national_id"/>
+                <field name="insurance_policy_id"/>
+                <field name="chronic_icd_ids"/>
+                <filter name="insured" string="Insured" domain="[('insurance_policy_id', '!=', False)]"/>
+                <filter name="cash" string="Cash" domain="[('insurance_policy_id', '=', False)]"/>
+                <filter name="allergic" string="Has Allergies" domain="[('allergy_ids', '!=', False)]"/>
+                <filter name="chronic" string="Chronic Patients" domain="[('chronic_icd_ids', '!=', False)]"/>
+                <separator/>
+                <filter name="group_gender" string="Gender" context="{'group_by': 'gender'}"/>
+                <filter name="group_policy" string="Insurance" context="{'group_by': 'insurance_policy_id'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_clinic_patient" model="ir.actions.act_window">
+        <field name="name">Patients</field>
+        <field name="res_model">clinic.patient</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Register your first patient</p>
+            <p>Each patient gets a medical record number, a medical history and an insurance card.</p>
+        </field>
+    </record>
+
+    <record id="view_clinic_subscription_form" model="ir.ui.view">
+        <field name="name">clinic.package.subscription.form</field>
+        <field name="model">clinic.package.subscription</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_activate" type="object" string="Activate &amp; Invoice" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state not in ('draft', 'active')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,active,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice" type="object" class="oe_stat_button" icon="fa-file-text-o" invisible="not invoice_id" string="Invoice"/>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="patient_id" readonly="state != 'draft'"/>
+                            <field name="package_id" readonly="state != 'draft'"/>
+                            <field name="date_start" readonly="state != 'draft'"/>
+                            <field name="date_end"/>
+                        </group>
+                        <group>
+                            <field name="sessions_total" readonly="state != 'draft'"/>
+                            <field name="sessions_used"/>
+                            <field name="sessions_left"/>
+                            <field name="progress" widget="progressbar"/>
+                            <field name="invoice_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="usage_ids" readonly="1">
+                        <list>
+                            <field name="encounter_id"/>
+                            <field name="product_id"/>
+                        </list>
+                    </field>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+</odoo>

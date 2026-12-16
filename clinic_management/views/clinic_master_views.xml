@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Specialty -->
+    <record id="view_clinic_specialty_list" model="ir.ui.view">
+        <field name="name">clinic.specialty.list</field>
+        <field name="model">clinic.specialty</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="icon"/>
+                <field name="doctor_count"/>
+                <field name="website_published" widget="boolean_toggle"/>
+                <field name="active" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_clinic_specialty" model="ir.actions.act_window">
+        <field name="name">Specialties</field>
+        <field name="res_model">clinic.specialty</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Room -->
+    <record id="view_clinic_room_list" model="ir.ui.view">
+        <field name="name">clinic.room.list</field>
+        <field name="model">clinic.room</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="room_type"/>
+                <field name="specialty_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_clinic_room" model="ir.actions.act_window">
+        <field name="name">Rooms</field>
+        <field name="res_model">clinic.room</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Allergy -->
+    <record id="view_clinic_allergy_list" model="ir.ui.view">
+        <field name="name">clinic.allergy.list</field>
+        <field name="model">clinic.allergy</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="category"/>
+                <field name="keywords"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_clinic_allergy" model="ir.actions.act_window">
+        <field name="name">Allergies</field>
+        <field name="res_model">clinic.allergy</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- ICD -->
+    <record id="view_clinic_icd_list" model="ir.ui.view">
+        <field name="name">clinic.icd.list</field>
+        <field name="model">clinic.icd</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="code"/>
+                <field name="name"/>
+                <field name="name_ar"/>
+                <field name="chapter"/>
+                <field name="is_chronic"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_clinic_icd_search" model="ir.ui.view">
+        <field name="name">clinic.icd.search</field>
+        <field name="model">clinic.icd</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="name_ar"/>
+                <filter name="chronic" string="Chronic" domain="[('is_chronic', '=', True)]"/>
+                <filter name="group_chapter" string="Chapter" context="{'group_by': 'chapter'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_clinic_icd" model="ir.actions.act_window">
+        <field name="name">ICD-10 Codes</field>
+        <field name="res_model">clinic.icd</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Lab tests -->
+    <record id="view_clinic_lab_test_list" model="ir.ui.view">
+        <field name="name">clinic.lab.test.list</field>
+        <field name="model">clinic.lab.test</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="category"/>
+                <field name="code"/>
+                <field name="name"/>
+                <field name="sample_type"/>
+                <field name="unit"/>
+                <field name="range_min"/>
+                <field name="range_max"/>
+                <field name="normal_range_text"/>
+                <field name="product_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_clinic_lab_test_search" model="ir.ui.view">
+        <field name="name">clinic.lab.test.search</field>
+        <field name="model">clinic.lab.test</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="code"/>
+                <filter name="lab" string="Laboratory" domain="[('category', '=', 'lab')]"/>
+                <filter name="radiology" string="Radiology" domain="[('category', '=', 'radiology')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_clinic_lab_test" model="ir.actions.act_window">
+        <field name="name">Lab &amp; Radiology Tests</field>
+        <field name="res_model">clinic.lab.test</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Package -->
+    <record id="view_clinic_package_list" model="ir.ui.view">
+        <field name="name">clinic.package.list</field>
+        <field name="model">clinic.package</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="product_id"/>
+                <field name="price"/>
+                <field name="service_product_ids" widget="many2many_tags"/>
+                <field name="sessions"/>
+                <field name="validity_months"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_clinic_package" model="ir.actions.act_window">
+        <field name="name">Treatment Packages</field>
+        <field name="res_model">clinic.package</field>
+        <field name="view_mode">list</field>
+    </record>
+</odoo>

@@ -1,0 +1,201 @@
+// Clinic dashboard – light/dark aware via Bootstrap CSS variables, RTL-safe logical properties
+.o_cl_action {
+    --cl-accent: #0e7c86;
+    --cl-blue: #2563eb;
+    --cl-teal: #0d9488;
+    --cl-red: #dc2626;
+    --cl-amber: #d97706;
+    --cl-violet: #7c3aed;
+    --cl-card: var(--bs-body-bg, #fff);
+    --cl-bg: color-mix(in srgb, var(--bs-body-color, #1f2933) 4%, var(--bs-body-bg, #fff));
+    --cl-line: color-mix(in srgb, var(--bs-body-color, #1f2933) 10%, transparent);
+    --cl-muted: var(--bs-secondary-color, #6b7280);
+    --cl-track: color-mix(in srgb, var(--bs-body-color, #1f2933) 9%, transparent);
+    --cl-radius: 16px;
+    --cl-shadow: 0 1px 2px rgba(15, 23, 42, .05), 0 4px 16px rgba(15, 23, 42, .06);
+}
+
+.o_cl {
+    background: var(--cl-bg);
+    min-height: 100%;
+    padding: clamp(12px, 2.5vw, 28px);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    overflow: auto;
+}
+
+.o_cl_loading, .o_cl_empty {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cl-muted);
+    padding: 24px;
+}
+
+.o_cl_muted { color: var(--cl-muted); }
+
+.o_cl_hero {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 28px;
+    border-radius: var(--cl-radius);
+    color: #fff;
+    background: linear-gradient(135deg, #0e7c86 0%, #14a3a8 55%, #5cc6c1 100%);
+    box-shadow: var(--cl-shadow);
+    h1 { color: #fff; font-size: 1.6rem; margin: 4px 0; }
+    p { margin: 0; opacity: .92; }
+    .o_cl_eyebrow { text-transform: uppercase; letter-spacing: .08em; font-size: .75rem; opacity: .85; }
+}
+
+.o_cl_ring {
+    --cl-accent: #fff;
+    --cl-track: rgba(255, 255, 255, .25);
+    width: 104px;
+    height: 104px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    > div {
+        width: 80px;
+        height: 80px;
+        border-radius: 50%;
+        background: #11909a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.4rem;
+        font-weight: 700;
+        small { font-size: .7rem; font-weight: 400; opacity: .85; }
+    }
+}
+
+.o_cl_kpis {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 14px;
+}
+
+.o_cl_kpi {
+    background: var(--cl-card);
+    border-radius: var(--cl-radius);
+    box-shadow: var(--cl-shadow);
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+    transition: transform .12s ease;
+    &:hover { transform: translateY(-2px); }
+    > i { font-size: 1.2rem; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; margin-block-end: 6px; }
+    > span:last-child { color: var(--cl-muted); font-size: .85rem; }
+}
+
+.o_cl_kpi_value { font-size: 1.6rem; font-weight: 700; small { font-size: .8rem; font-weight: 400; } }
+
+@each $name, $color in (blue: #2563eb, teal: #0d9488, red: #dc2626, amber: #d97706, violet: #7c3aed) {
+    .o_cl_i_#{$name} { color: $color; background: color-mix(in srgb, #{$color} 12%, transparent); }
+}
+
+.o_cl_grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    @media (max-width: 991px) { grid-template-columns: minmax(0, 1fr); }
+}
+
+.o_cl_span2 {
+    grid-column: span 2;
+    @media (max-width: 991px) { grid-column: span 1; }
+}
+
+.o_cl_card {
+    background: var(--cl-card);
+    border-radius: var(--cl-radius);
+    box-shadow: var(--cl-shadow);
+    padding: 18px 20px;
+    > header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-block-end: 12px;
+        h3 { font-size: 1rem; font-weight: 600; margin: 0; }
+    }
+}
+
+.o_cl_table {
+    width: 100%;
+    td { padding: 8px 6px; border-block-end: 1px solid var(--cl-line); vertical-align: middle; }
+    tr:last-child td { border-block-end: 0; }
+}
+
+.o_cl_badge {
+    display: inline-block;
+    min-width: 42px;
+    text-align: center;
+    padding: 2px 8px;
+    border-radius: 8px;
+    font-weight: 700;
+    background: color-mix(in srgb, var(--cl-accent) 14%, transparent);
+    color: var(--cl-accent);
+}
+
+.o_cl_pill {
+    font-size: .75rem;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: var(--cl-track);
+}
+.o_cl_pill_arrived { background: color-mix(in srgb, #d97706 16%, transparent); color: #b45309; }
+.o_cl_pill_in_consultation { background: color-mix(in srgb, #2563eb 14%, transparent); color: #1d4ed8; }
+
+.o_cl_bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 190px;
+}
+.o_cl_bar_col {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    height: 100%;
+    gap: 4px;
+}
+.o_cl_bar_track { flex: 1; width: 100%; display: flex; align-items: flex-end; }
+.o_cl_bar { width: 100%; border-radius: 6px 6px 2px 2px; background: linear-gradient(180deg, #14a3a8, #0e7c86); }
+.o_cl_bar_value { font-size: .7rem; color: var(--cl-muted); min-height: 1em; }
+.o_cl_bar_label { font-size: .65rem; color: var(--cl-muted); }
+
+.o_cl_share { margin-block-end: 10px; }
+.o_cl_share_head { display: flex; justify-content: space-between; gap: 8px; font-size: .85rem; span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+.o_cl_share_track {
+    height: 7px;
+    background: var(--cl-track);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-block-start: 4px;
+    > div { height: 100%; border-radius: 6px; background: var(--cl-accent); }
+}
+
+.o_cl_doctors {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+}
+.o_cl_doctor { border: 1px solid var(--cl-line); border-radius: 12px; padding: 12px; }
+
+.o_cl_money {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-block-end: 1px solid var(--cl-line);
+    &:last-child { border-block-end: 0; }
+    span { color: var(--cl-muted); }
+}
+.o_cl_link { cursor: pointer; &:hover span { color: var(--cl-accent); } }

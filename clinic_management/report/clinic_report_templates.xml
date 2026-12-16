@@ -1,0 +1,211 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_patient_block" name="Patient header block">
+        <table class="table table-sm table-borderless mb-3" style="font-size: 13px;">
+            <tr>
+                <td><strong>Patient:</strong> <span t-field="patient.name"/></td>
+                <td><strong>File No.:</strong> <span dir="ltr" style="unicode-bidi: embed;" t-field="patient.file_no"/></td>
+                <td><strong>ID:</strong> <span dir="ltr" style="unicode-bidi: embed;" t-field="patient.national_id"/></td>
+            </tr>
+            <tr>
+                <td><strong>Age:</strong> <span style="unicode-bidi: embed;" t-out="patient.age_text or '-'"/></td>
+                <td><strong>Gender:</strong> <span t-field="patient.gender"/></td>
+                <td><strong>Insurance:</strong> <span t-out="patient.insurance_policy_id.display_name or '-'"/></td>
+            </tr>
+        </table>
+    </template>
+
+    <template id="report_qr_block" name="QR verification block">
+        <div class="text-center" style="width: 130px;">
+            <img t-att-src="'/report/barcode/?barcode_type=QR&amp;value=%s&amp;width=120&amp;height=120' % url" style="width: 110px; height: 110px;" alt="QR"/>
+            <div style="font-size: 10px;">Scan to verify</div>
+        </div>
+    </template>
+
+    <!-- Prescription -->
+    <template id="report_prescription_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+            <div class="page">
+                <table class="table-borderless mb-2" style="width: 100%;"><tr>
+                    <td style="vertical-align: top;">
+                        <h3 class="mb-0">Medical Prescription</h3>
+                        <div><strong t-field="o.name"/> - <span t-field="o.date" t-options="{'widget': 'date'}"/></div>
+                        <div><span t-field="o.doctor_id.name"/> <span class="text-muted">(<span t-field="o.doctor_id.specialty_id.name"/>)</span></div>
+                    </td>
+                    <td style="width: 140px; vertical-align: top;"><t t-call="clinic_management.report_qr_block"><t t-set="url" t-value="o.verify_url"/></t></td>
+                </tr></table>
+                <t t-call="clinic_management.report_patient_block"><t t-set="patient" t-value="o.patient_id"/></t>
+                <p t-if="o.diagnosis"><strong>Diagnosis:</strong> <span t-field="o.diagnosis"/></p>
+                <p t-if="o.patient_id.allergy_ids" class="text-danger"><strong>Allergies:</strong> <span t-out="', '.join(o.patient_id.allergy_ids.mapped('name'))"/></p>
+                <h2 style="font-family: serif;">℞</h2>
+                <table class="table table-sm">
+                    <thead><tr><th>#</th><th>Medicine</th><th>Dose</th><th>Route</th><th>Frequency</th><th>Days</th><th>Qty</th><th>Instructions</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="o.line_ids" t-as="line">
+                            <td t-out="line_index + 1"/>
+                            <td><strong t-field="line.name"/></td>
+                            <td><span t-field="line.dose"/></td>
+                            <td><span t-field="line.route"/></td>
+                            <td><span t-field="line.frequency"/></td>
+                            <td><span t-field="line.duration_days"/></td>
+                            <td t-out="'%g' % line.quantity"/>
+                            <td><span t-field="line.instructions"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p t-if="o.notes"><strong>Advice:</strong> <span t-field="o.notes"/></p>
+                <div class="mt-5" style="text-align: end;">
+                    <img t-if="o.doctor_id.signature" t-att-src="image_data_uri(o.doctor_id.signature)" style="max-height: 70px;"/>
+                    <div><span t-field="o.doctor_id.name"/></div>
+                    <div class="text-muted" t-if="o.doctor_id.license_no">License: <span dir="ltr" style="unicode-bidi: embed;" t-field="o.doctor_id.license_no"/></div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <template id="report_prescription">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="clinic_management.report_prescription_document" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Certificate -->
+    <template id="report_certificate_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+            <div class="page">
+                <table class="table-borderless mb-2" style="width: 100%;"><tr>
+                    <td style="vertical-align: top;">
+                        <h3 class="mb-0" t-field="o.certificate_type"/>
+                        <div><strong t-field="o.name"/> - <span t-field="o.date"/></div>
+                        <div t-if="o.seha_ref">Seha No.: <strong t-field="o.seha_ref"/></div>
+                    </td>
+                    <td style="width: 140px; vertical-align: top;"><t t-call="clinic_management.report_qr_block"><t t-set="url" t-value="o.verify_url"/></t></td>
+                </tr></table>
+                <t t-call="clinic_management.report_patient_block"><t t-set="patient" t-value="o.patient_id"/></t>
+                <t t-if="o.certificate_type == 'sick_leave'">
+                    <p style="font-size: 15px;">
+                        This is to certify that the above patient was examined at our clinic and is advised sick leave
+                        for <strong t-field="o.days"/> day(s), from <strong t-field="o.date_from"/> to <strong t-field="o.date_to"/>.
+                    </p>
+                </t>
+                <t t-if="o.certificate_type == 'attendance'">
+                    <p style="font-size: 15px;">This is to certify that the above patient attended our clinic on <strong t-field="o.date"/>.</p>
+                </t>
+                <p t-if="o.employer"><strong>To:</strong> <span t-field="o.employer"/></p>
+                <p t-if="o.diagnosis"><strong>Diagnosis:</strong> <span t-field="o.diagnosis"/></p>
+                <div t-if="o.content" t-field="o.content"/>
+                <div class="mt-5" style="text-align: end;">
+                    <img t-if="o.doctor_id.signature" t-att-src="image_data_uri(o.doctor_id.signature)" style="max-height: 70px;"/>
+                    <div><span t-field="o.doctor_id.name"/> - <span t-field="o.doctor_id.specialty_id.name"/></div>
+                    <div class="text-muted" t-if="o.doctor_id.license_no">License: <span dir="ltr" style="unicode-bidi: embed;" t-field="o.doctor_id.license_no"/></div>
+                </div>
+            </div>
+        </t>
+    </template>
+    <template id="report_certificate">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="clinic_management.report_certificate_document" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Lab -->
+    <template id="report_lab_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+            <div class="page">
+                <h3><span t-field="o.category"/> - <span t-field="o.name"/></h3>
+                <div class="mb-2">Requested by <span t-field="o.doctor_id.name"/> on <span t-field="o.date" t-options="{'widget': 'date'}"/>
+                    <t t-if="o.result_date"> - Reported <span t-field="o.result_date"/></t></div>
+                <t t-call="clinic_management.report_patient_block"><t t-set="patient" t-value="o.patient_id"/></t>
+                <table class="table table-sm" t-if="o.line_ids">
+                    <thead><tr><th>Test</th><th>Result</th><th>Unit</th><th>Normal Range</th><th>Flag</th></tr></thead>
+                    <tbody>
+                        <tr t-foreach="o.line_ids" t-as="line">
+                            <td><span t-field="line.test_id.name"/></td>
+                            <td><strong t-field="line.result" t-attf-class="#{'text-danger' if line.flag in ('high', 'low', 'abnormal') else ''}"/></td>
+                            <td><span t-field="line.unit"/></td>
+                            <td><span t-field="line.normal_range"/></td>
+                            <td><span t-field="line.flag" t-attf-class="#{'text-danger fw-bold' if line.flag in ('high', 'low', 'abnormal') else ''}"/></td>
+                        </tr>
+                    </tbody>
+                </table>
+                <div t-if="o.report"><h5>Report</h5><div t-field="o.report"/></div>
+                <div class="mt-4 text-muted" t-if="o.technician_id">Validated by <span t-field="o.technician_id.name"/></div>
+            </div>
+        </t>
+    </template>
+    <template id="report_lab">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="clinic_management.report_lab_document" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Visit summary -->
+    <template id="report_visit_document">
+        <t t-call="web.external_layout">
+            <div class="page">
+                <h3>Visit Summary - <span t-field="o.name"/></h3>
+                <div class="mb-2"><span t-field="o.doctor_id.name"/> (<span t-field="o.specialty_id.name"/>) - <span t-field="o.date"/></div>
+                <t t-call="clinic_management.report_patient_block"><t t-set="patient" t-value="o.patient_id"/></t>
+                <table class="table table-sm table-bordered" style="font-size: 12px;">
+                    <tr>
+                        <td>BP: <t t-out="o.bp_systolic or '-'"/>/<t t-out="o.bp_diastolic or '-'"/></td>
+                        <td>Pulse: <t t-out="o.pulse or '-'"/></td>
+                        <td>Temp: <t t-out="o.temperature or '-'"/></td>
+                        <td>SpO2: <t t-out="o.spo2 or '-'"/></td>
+                        <td>Weight: <t t-out="o.weight or '-'"/></td>
+                        <td>BMI: <t t-out="o.bmi and ('%.1f' % o.bmi) or '-'"/></td>
+                    </tr>
+                </table>
+                <p t-if="o.chief_complaint"><strong>Chief complaint:</strong> <span t-field="o.chief_complaint"/></p>
+                <div t-if="o.subjective"><strong>History</strong><div t-field="o.subjective"/></div>
+                <div t-if="o.objective"><strong>Examination</strong><div t-field="o.objective"/></div>
+                <div t-if="o.assessment"><strong>Assessment</strong><div t-field="o.assessment"/></div>
+                <div t-if="o.diagnosis_ids"><strong>Diagnosis</strong>
+                    <ul><li t-foreach="o.diagnosis_ids" t-as="d"><span t-field="d.icd_id"/> (<span t-field="d.diagnosis_type"/>)</li></ul>
+                </div>
+                <div t-if="o.plan"><strong>Plan</strong><div t-field="o.plan"/></div>
+                <p t-if="o.follow_up_date"><strong>Follow-up on:</strong> <span t-field="o.follow_up_date"/></p>
+            </div>
+        </t>
+    </template>
+    <template id="report_visit">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="clinic_management.report_visit_document" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+
+    <!-- Appointment card -->
+    <template id="report_appointment_document">
+        <t t-call="web.external_layout">
+            <t t-set="o" t-value="o.with_context(lang=o.partner_id.lang)"/>
+            <div class="page">
+                <h3>Appointment <span t-field="o.name"/></h3>
+                <table class="table table-sm" style="font-size: 15px;">
+                    <tr><td><strong>Patient</strong></td><td><span t-field="o.patient_id.name"/> (<span t-field="o.patient_id.file_no"/>)</td></tr>
+                    <tr><td><strong>Doctor</strong></td><td><span t-field="o.doctor_id.name"/> - <span t-field="o.specialty_id.name"/></td></tr>
+                    <tr><td><strong>Date &amp; time</strong></td><td t-out="o._local_start_str()"/></tr>
+                    <tr t-if="o.room_id"><td><strong>Room</strong></td><td><span t-field="o.room_id.name"/></td></tr>
+                    <tr t-if="o.video_url"><td><strong>Video link</strong></td><td><span t-field="o.video_url"/></td></tr>
+                </table>
+                <p>Please arrive 10 minutes early with your ID and insurance card.</p>
+            </div>
+        </t>
+    </template>
+    <template id="report_appointment">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="clinic_management.report_appointment_document" t-lang="o.partner_id.lang"/>
+            </t>
+        </t>
+    </template>
+</odoo>

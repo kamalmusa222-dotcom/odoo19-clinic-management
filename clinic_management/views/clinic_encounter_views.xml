@@ -1,0 +1,259 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_clinic_encounter_form" model="ir.ui.view">
+        <field name="name">clinic.encounter.form</field>
+        <field name="model">clinic.encounter</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_done" type="object" string="Complete Visit" class="btn-primary" invisible="state != 'in_progress'"
+                            groups="clinic_management.group_clinic_doctor"/>
+                    <button name="action_create_invoices" type="object" string="Create Invoices" class="btn-primary"
+                            invisible="billing_state != 'to_invoice' or state == 'cancel'"/>
+                    <button name="action_book_follow_up" type="object" string="Book Follow-up" icon="fa-calendar-plus-o" invisible="state != 'done'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'in_progress'"
+                            groups="clinic_management.group_clinic_doctor"/>
+                    <button name="action_reopen" type="object" string="Reopen" invisible="state != 'cancel'"
+                            groups="clinic_management.group_clinic_doctor"/>
+                    <field name="state" widget="statusbar" statusbar_visible="in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_open_patient" type="object" class="oe_stat_button" icon="fa-user" string="Patient File"/>
+                        <button name="action_view_prescriptions" type="object" class="oe_stat_button" icon="fa-medkit"
+                                groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor">
+                            <field name="prescription_count" widget="statinfo" string="Prescriptions"/>
+                        </button>
+                        <button name="action_view_labs" type="object" class="oe_stat_button" icon="fa-flask">
+                            <field name="lab_count" widget="statinfo" string="Lab / X-ray"/>
+                        </button>
+                        <button name="action_view_certificates" type="object" class="oe_stat_button" icon="fa-file-text">
+                            <field name="certificate_count" widget="statinfo" string="Certificates"/>
+                        </button>
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-money" invisible="not invoice_count">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                    </div>
+                    <div class="alert alert-danger mb-2" role="alert" invisible="not medical_alert">
+                        <i class="fa fa-exclamation-triangle me-1" title="Alert"/><field name="medical_alert" class="d-inline"/>
+                    </div>
+                    <div class="alert alert-warning mb-2" role="alert" invisible="not vitals_alert"
+                         groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor">
+                        <i class="fa fa-heartbeat me-1" title="Vital signs"/><strong>Abnormal vital signs</strong>
+                        <field name="vitals_alert" class="d-block"/>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name" readonly="1"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="patient_id" readonly="state != 'in_progress' or appointment_id"/>
+                            <field name="patient_age"/>
+                            <field name="patient_gender"/>
+                            <field name="chief_complaint" readonly="state != 'in_progress'"/>
+                        </group>
+                        <group>
+                            <field name="doctor_id" readonly="state != 'in_progress' or appointment_id"/>
+                            <field name="date" readonly="state != 'in_progress'"/>
+                            <field name="appointment_id" invisible="not appointment_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <div class="d-flex flex-wrap gap-2 mb-3" invisible="state == 'cancel'"
+                         groups="clinic_management.group_clinic_doctor">
+                        <button name="action_new_prescription" type="object" class="btn btn-outline-success" icon="fa-medkit" string="Prescription"/>
+                        <button name="action_new_lab" type="object" class="btn btn-outline-warning" icon="fa-flask" string="Lab Tests"/>
+                        <button name="action_new_radiology" type="object" class="btn btn-outline-info" icon="fa-film" string="Radiology"/>
+                        <button name="action_new_sick_leave" type="object" class="btn btn-outline-secondary" icon="fa-bed" string="Sick Leave / Report"/>
+                    </div>
+                    <notebook>
+                        <page string="Vital Signs" name="vitals" groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor">
+                            <group>
+                                <group string="Body">
+                                    <field name="height" readonly="state != 'in_progress'"/>
+                                    <field name="weight" readonly="state != 'in_progress'"/>
+                                    <label for="bmi"/>
+                                    <div class="o_row">
+                                        <field name="bmi"/>
+                                        <field name="bmi_category" widget="badge" decoration-success="bmi_category == 'normal'" decoration-warning="bmi_category in ('under', 'over')" decoration-danger="bmi_category == 'obese'"/>
+                                    </div>
+                                    <field name="temperature" readonly="state != 'in_progress'"/>
+                                    <field name="pain_score" readonly="state != 'in_progress'"/>
+                                </group>
+                                <group string="Cardio-respiratory">
+                                    <label for="bp_systolic" string="Blood Pressure"/>
+                                    <div class="o_row">
+                                        <field name="bp_systolic" readonly="state != 'in_progress'"/> / <field name="bp_diastolic" readonly="state != 'in_progress'"/> <span>mmHg</span>
+                                    </div>
+                                    <field name="pulse" readonly="state != 'in_progress'"/>
+                                    <field name="respiratory_rate" readonly="state != 'in_progress'"/>
+                                    <field name="spo2" readonly="state != 'in_progress'"/>
+                                    <field name="glucose" readonly="state != 'in_progress'"/>
+                                    <field name="vitals_by"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Consultation (SOAP)" name="soap" groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor">
+                            <group>
+                                <field name="subjective" readonly="state != 'in_progress'" placeholder="Symptoms, onset, duration, history of present illness..."/>
+                                <field name="objective" readonly="state != 'in_progress'" placeholder="Physical examination findings..."/>
+                                <field name="assessment" readonly="state != 'in_progress'" placeholder="Clinical impression..."/>
+                                <field name="plan" readonly="state != 'in_progress'" placeholder="Treatment plan, advice, referrals..."/>
+                            </group>
+                        </page>
+                        <page string="Diagnosis" name="diagnosis" groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor">
+                            <field name="diagnosis_ids" readonly="state != 'in_progress'">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="icd_id" options="{'no_create': True}"/>
+                                    <field name="diagnosis_type"/>
+                                    <field name="certainty"/>
+                                    <field name="note"/>
+                                </list>
+                            </field>
+                            <group>
+                                <group>
+                                    <field name="follow_up_date"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Services &amp; Billing" name="billing">
+                            <field name="service_line_ids" readonly="invoice_count">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="product_id"/>
+                                    <field name="name" optional="hide"/>
+                                    <field name="service_type" optional="show"/>
+                                    <field name="quantity"/>
+                                    <field name="price_unit"/>
+                                    <field name="price_subtotal" sum="Total"/>
+                                    <field name="insurer_amount" sum="Insurer"/>
+                                    <field name="patient_amount" sum="Patient"/>
+                                    <field name="subscription_id" optional="show"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                            <group>
+                                <group>
+                                    <field name="insurance_policy_id" readonly="invoice_count"/>
+                                    <field name="approval_no" readonly="invoice_count"/>
+                                    <field name="billing_state" widget="badge" decoration-warning="billing_state == 'to_invoice'" decoration-success="billing_state == 'paid'" decoration-info="billing_state == 'invoiced'"/>
+                                </group>
+                                <group class="oe_subtotal_footer">
+                                    <field name="amount_total"/>
+                                    <field name="amount_insurer"/>
+                                    <field name="amount_patient" class="oe_subtotal_footer_separator"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </group>
+                            </group>
+                        </page>
+                        <page string="Addendum" name="addendum" invisible="state != 'done'" groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor">
+                            <field name="addendum" placeholder="Late notes, results discussion..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_clinic_encounter_list" model="ir.ui.view">
+        <field name="name">clinic.encounter.list</field>
+        <field name="model">clinic.encounter</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'cancel'">
+                <field name="name"/>
+                <field name="date"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="primary_icd_id" optional="show"/>
+                <field name="amount_total" sum="Total" optional="show"/>
+                <field name="amount_insurer" sum="Insurer" optional="hide"/>
+                <field name="amount_patient" sum="Patient" optional="hide"/>
+                <field name="billing_state" widget="badge" decoration-warning="billing_state == 'to_invoice'" decoration-success="billing_state == 'paid'" decoration-info="billing_state == 'invoiced'" optional="show"/>
+                <field name="state" widget="badge" decoration-info="state == 'in_progress'" decoration-success="state == 'done'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_clinic_encounter_search" model="ir.ui.view">
+        <field name="name">clinic.encounter.search</field>
+        <field name="model">clinic.encounter</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="patient_id"/>
+                <field name="doctor_id"/>
+                <field name="primary_icd_id"/>
+                <filter name="my" string="My Visits" domain="[('doctor_user_id', '=', uid)]"/>
+                <filter name="in_progress" string="In Progress" domain="[('state', '=', 'in_progress')]"/>
+                <filter name="to_invoice" string="To Invoice" domain="[('billing_state', '=', 'to_invoice')]"/>
+                <separator/>
+                <filter name="filter_date" string="Date" date="date"/>
+                <filter name="group_doctor" string="Doctor" context="{'group_by': 'doctor_id'}"/>
+                <filter name="group_icd" string="Primary Diagnosis" context="{'group_by': 'primary_icd_id'}"/>
+                <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="view_clinic_encounter_pivot" model="ir.ui.view">
+        <field name="name">clinic.encounter.pivot</field>
+        <field name="model">clinic.encounter</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="doctor_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+                <field name="amount_total" type="measure"/>
+            </pivot>
+        </field>
+    </record>
+
+    <record id="view_clinic_encounter_graph" model="ir.ui.view">
+        <field name="name">clinic.encounter.graph</field>
+        <field name="model">clinic.encounter</field>
+        <field name="arch" type="xml">
+            <graph type="bar">
+                <field name="date" interval="month"/>
+                <field name="doctor_id"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_clinic_encounter" model="ir.actions.act_window">
+        <field name="name">Visits</field>
+        <field name="res_model">clinic.encounter</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="context">{'search_default_my': 0}</field>
+    </record>
+
+    <record id="view_clinic_diagnosis_pivot" model="ir.ui.view">
+        <field name="name">clinic.encounter.diagnosis.pivot</field>
+        <field name="model">clinic.encounter.diagnosis</field>
+        <field name="arch" type="xml">
+            <pivot>
+                <field name="icd_id" type="row"/>
+                <field name="date" interval="month" type="col"/>
+            </pivot>
+        </field>
+    </record>
+    <record id="view_clinic_diagnosis_list" model="ir.ui.view">
+        <field name="name">clinic.encounter.diagnosis.list</field>
+        <field name="model">clinic.encounter.diagnosis</field>
+        <field name="arch" type="xml">
+            <list create="0">
+                <field name="date"/>
+                <field name="encounter_id"/>
+                <field name="patient_id"/>
+                <field name="icd_id"/>
+                <field name="diagnosis_type"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_clinic_diagnosis_analysis" model="ir.actions.act_window">
+        <field name="name">Diagnosis Analysis</field>
+        <field name="res_model">clinic.encounter.diagnosis</field>
+        <field name="view_mode">pivot,list</field>
+    </record>
+</odoo>

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="product_template_form_clinic" model="ir.ui.view">
+        <field name="name">product.template.form.clinic</field>
+        <field name="model">product.template</field>
+        <field name="inherit_id" ref="product.product_template_form_view"/>
+        <field name="arch" type="xml">
+            <xpath expr="//group[@name='group_general']" position="inside">
+                <field name="clinic_service_type"/>
+                <field name="clinic_allergy_ids" widget="many2many_tags"
+                       invisible="clinic_service_type != 'medicine'"/>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_clinic_services" model="ir.actions.act_window">
+        <field name="name">Services &amp; Prices</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('clinic_service_type', 'not in', (False, 'medicine'))]</field>
+        <field name="context">{'default_type': 'service', 'default_clinic_service_type': 'consultation', 'default_purchase_ok': False}</field>
+    </record>
+    <record id="action_clinic_medicines" model="ir.actions.act_window">
+        <field name="name">Medicines</field>
+        <field name="res_model">product.template</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('clinic_service_type', '=', 'medicine')]</field>
+        <field name="context">{'default_clinic_service_type': 'medicine'}</field>
+    </record>
+</odoo>

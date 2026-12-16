@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_my_home_clinic" name="My Clinic" customize_show="True" inherit_id="portal.portal_my_home" priority="40">
+        <xpath expr="//div[hasclass('o_portal_docs')]" position="before">
+            <t t-set="portal_client_category_enable" t-value="True"/>
+        </xpath>
+        <div id="portal_client_category" position="inside">
+            <t t-call="portal.portal_docs_entry">
+                <t t-set="icon" t-value="'/clinic_management/static/description/icon.png'"/>
+                <t t-set="title">My Clinic</t>
+                <t t-set="url" t-value="'/my/clinic'"/>
+                <t t-set="text">Appointments, prescriptions, results and sick leaves</t>
+                <t t-set="placeholder_count" t-value="'clinic_count'"/>
+                <t t-set="config_card" t-value="True"/>
+            </t>
+        </div>
+    </template>
+
+    <template id="portal_breadcrumbs_clinic" name="Portal layout: clinic entries" inherit_id="portal.portal_breadcrumbs" priority="40">
+        <xpath expr="//ol[hasclass('o_portal_submenu')]" position="inside">
+            <li t-if="page_name == 'clinic'" class="breadcrumb-item active">My Clinic</li>
+        </xpath>
+    </template>
+
+    <template id="portal_my_clinic" name="My Clinic">
+        <t t-call="portal.portal_layout">
+            <t t-set="breadcrumbs_searchbar" t-value="True"/>
+            <t t-call="portal.portal_searchbar"><t t-set="title">My Clinic</t></t>
+            <div class="d-flex flex-wrap justify-content-between align-items-center mt-3 mb-3 gap-2">
+                <div>
+                    <h3 class="mb-0">My Clinic</h3>
+                    <div class="text-muted small" t-if="patients">
+                        <t t-foreach="patients" t-as="p"><span class="me-2"><i class="fa fa-id-card-o me-1"/><t t-out="p.name"/> (<t t-out="p.file_no"/>)</span></t>
+                    </div>
+                </div>
+                <a href="/clinic/book" class="btn btn-primary"><i class="fa fa-calendar-plus-o me-1"/>Book an appointment</a>
+            </div>
+            <div t-if="not patients" class="alert alert-info">You have no medical file yet. It is created with your first booking.</div>
+
+            <t t-if="patients">
+                <h5 class="mt-4"><i class="fa fa-calendar me-1"/>Upcoming appointments</h5>
+                <p t-if="not upcoming" class="text-muted">No upcoming appointments.</p>
+                <div class="list-group mb-4" t-if="upcoming">
+                    <div t-foreach="upcoming" t-as="a" class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <div>
+                            <div class="fw-bold"><t t-out="a._local_start_str()"/> · <t t-out="a.doctor_id.name"/></div>
+                            <div class="small text-muted"><t t-out="a.specialty_id.name"/> · <t t-out="a.patient_id.name"/> · <t t-out="a.name"/></div>
+                        </div>
+                        <div class="d-flex gap-2 align-items-center">
+                            <span t-attf-class="badge #{'text-bg-success' if a.state == 'confirmed' else 'text-bg-secondary'}" t-field="a.state"/>
+                            <a t-if="a.video_url" t-att-href="a.video_url" target="_blank" class="btn btn-sm btn-info"><i class="fa fa-video-camera"/></a>
+                            <a t-attf-href="/clinic/book/done/#{a.id}?access_token=#{a._portal_ensure_token()}" class="btn btn-sm btn-outline-primary">Details</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-6">
+                        <h5><i class="fa fa-medkit me-1"/>Prescriptions</h5>
+                        <p t-if="not prescriptions" class="text-muted">No prescriptions.</p>
+                        <ul class="list-group" t-if="prescriptions">
+                            <li t-foreach="prescriptions" t-as="rx" class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-bold"><t t-out="rx.name"/> <span class="text-muted small" t-field="rx.date" t-options="{'widget': 'date'}"/></div>
+                                    <div class="small text-muted" t-out="', '.join(rx.line_ids.mapped('name'))"/>
+                                </div>
+                                <a t-attf-href="/my/clinic/report/prescription/#{rx.id}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa fa-file-pdf-o"/></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <h5><i class="fa fa-flask me-1"/>Lab &amp; radiology results</h5>
+                        <p t-if="not labs" class="text-muted">No results yet.</p>
+                        <ul class="list-group" t-if="labs">
+                            <li t-foreach="labs" t-as="lab" class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-bold"><t t-out="lab.name"/> <span class="text-muted small" t-field="lab.result_date" t-options="{'widget': 'date'}"/></div>
+                                    <div class="small text-muted" t-out="', '.join(lab.line_ids.test_id.mapped('name'))"/>
+                                    <span t-if="lab.abnormal_count" class="badge text-bg-warning">Discuss with your doctor</span>
+                                </div>
+                                <a t-attf-href="/my/clinic/report/lab/#{lab.id}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa fa-file-pdf-o"/></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <h5><i class="fa fa-bed me-1"/>Sick leaves &amp; reports</h5>
+                        <p t-if="not certificates" class="text-muted">None.</p>
+                        <ul class="list-group" t-if="certificates">
+                            <li t-foreach="certificates" t-as="c" class="list-group-item d-flex justify-content-between align-items-center">
+                                <div>
+                                    <div class="fw-bold"><span t-field="c.certificate_type"/> · <t t-out="c.name"/></div>
+                                    <div class="small text-muted"><span t-field="c.date"/><t t-if="c.days"> · <t t-out="c.days"/> d</t><t t-if="c.seha_ref"> · Seha <t t-out="c.seha_ref"/></t></div>
+                                </div>
+                                <a t-attf-href="/my/clinic/report/certificate/#{c.id}" target="_blank" class="btn btn-sm btn-outline-secondary"><i class="fa fa-file-pdf-o"/></a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-lg-6">
+                        <h5><i class="fa fa-history me-1"/>Past appointments</h5>
+                        <p t-if="not past" class="text-muted">None.</p>
+                        <ul class="list-group" t-if="past">
+                            <li t-foreach="past" t-as="a" class="list-group-item d-flex justify-content-between">
+                                <span><t t-out="a._local_start_str()"/> · <t t-out="a.doctor_id.name"/></span>
+                                <span class="badge text-bg-light" t-field="a.state"/>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <p class="mt-4"><a href="/my/invoices"><i class="fa fa-file-text-o me-1"/>My invoices and payments</a></p>
+            </t>
+        </t>
+    </template>
+</odoo>

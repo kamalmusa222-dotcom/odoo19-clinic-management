@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_clinic" model="ir.ui.view">
+        <field name="name">res.config.settings.form.clinic</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Clinic" string="Clinic" name="clinic_management"
+                     groups="clinic_management.group_clinic_manager">
+                    <block title="Appointments" name="clinic_appointments">
+                        <setting string="Follow-up Window" help="A visit to the same doctor within this many days is a follow-up">
+                            <field name="clinic_follow_up_days"/>
+                        </setting>
+                        <setting string="Reminders" help="Send the reminder this many hours before the appointment">
+                            <field name="clinic_reminder_hours"/>
+                        </setting>
+                        <setting string="Automatic No-show" help="Mark appointments as no-show two hours after their end when the patient did not check in">
+                            <field name="clinic_auto_no_show"/>
+                        </setting>
+                        <setting string="Tele-consultation" help="Base address of the video meeting links">
+                            <field name="clinic_tele_base_url"/>
+                        </setting>
+                    </block>
+                    <block title="Online Booking" name="clinic_booking">
+                        <setting string="Booking Horizon" help="How many days ahead patients can book on /clinic/book">
+                            <field name="clinic_booking_days_ahead"/>
+                        </setting>
+                        <setting string="Auto-confirm" help="Online bookings are confirmed at once; otherwise reception confirms them">
+                            <field name="clinic_booking_auto_confirm"/>
+                        </setting>
+                        <setting string="Portal Cancellation" help="Patients can cancel online until this many hours before">
+                            <field name="clinic_cancel_hours"/>
+                        </setting>
+                    </block>
+                    <block title="Government Integrations" name="clinic_integrations">
+                        <setting string="NPHIES / Seha Simulation"
+                                 help="Simulate insurance eligibility, claims and sick-leave registration until official credentials are available">
+                            <field name="clinic_simulation_mode"/>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+    <record id="action_clinic_settings" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">res.config.settings</field>
+        <field name="view_mode">form</field>
+        <field name="context">{'module': 'clinic_management', 'bin_size': False}</field>
+    </record>
+</odoo>

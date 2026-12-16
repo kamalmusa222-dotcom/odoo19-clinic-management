@@ -1,0 +1,298 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="clinic_web_style" name="Clinic website style">
+        <style>
+            .o_clinic_web { --cl-primary: #0e7c86; --cl-soft: #e6f4f5; }
+            .o_clinic_web .cl-hero { background: linear-gradient(135deg, #0e7c86 0%, #14a3a8 60%, #5cc6c1 100%); color: #fff; border-radius: 1.25rem; }
+            .o_clinic_web .cl-steps .cl-step { flex: 1; text-align: center; padding: .5rem; border-bottom: 3px solid #dee2e6; color: #6c757d; }
+            .o_clinic_web .cl-steps .cl-step.active { border-color: var(--cl-primary); color: var(--cl-primary); font-weight: 600; }
+            .o_clinic_web .cl-steps .cl-step.done { border-color: #5cc6c1; color: #2f8f8a; }
+            .o_clinic_web .cl-card { border: 1px solid #e3e8ee; border-radius: 1rem; transition: all .15s ease; background: #fff; display: block; color: inherit; text-decoration: none; }
+            .o_clinic_web .cl-card:hover { border-color: var(--cl-primary); box-shadow: 0 .5rem 1.25rem rgba(14,124,134,.12); transform: translateY(-2px); }
+            .o_clinic_web .cl-card.selected { border-color: var(--cl-primary); background: var(--cl-soft); }
+            .o_clinic_web .cl-icon { width: 52px; height: 52px; border-radius: 50%; background: var(--cl-soft); color: var(--cl-primary); display: inline-flex; align-items: center; justify-content: center; font-size: 1.4rem; }
+            .o_clinic_web .cl-days { display: flex; gap: .5rem; overflow-x: auto; padding-bottom: .5rem; }
+            .o_clinic_web .cl-day { min-width: 72px; text-align: center; border: 1px solid #e3e8ee; border-radius: .75rem; padding: .5rem .25rem; color: inherit; text-decoration: none; background: #fff; }
+            .o_clinic_web .cl-day.active { background: var(--cl-primary); color: #fff; border-color: var(--cl-primary); }
+            .o_clinic_web .cl-slot { min-width: 84px; border-radius: 2rem; }
+            .o_clinic_web .cl-avatar { width: 64px; height: 64px; border-radius: 50%; object-fit: cover; }
+        </style>
+    </template>
+
+    <template id="booking_steps" name="Clinic booking steps">
+        <div class="d-flex cl-steps mb-4">
+            <div t-attf-class="cl-step #{'done' if step &gt; 1 else 'active'}"><i class="fa fa-th-large me-1"/>Specialty</div>
+            <div t-attf-class="cl-step #{'done' if step &gt; 2 else ('active' if step == 2 else '')}"><i class="fa fa-user-md me-1"/>Doctor</div>
+            <div t-attf-class="cl-step #{'done' if step &gt; 3 else ('active' if step == 3 else '')}"><i class="fa fa-clock-o me-1"/>Time</div>
+            <div t-attf-class="cl-step #{'active' if step == 4 else ''}"><i class="fa fa-check-circle me-1"/>Confirm</div>
+        </div>
+    </template>
+
+    <template id="booking_page" name="Clinic online booking">
+        <t t-call="website.layout">
+            <t t-set="title">Book an Appointment</t>
+            <t t-call="clinic_management.clinic_web_style"/>
+            <div class="o_clinic_web container py-4">
+                <div class="cl-hero p-4 p-md-5 mb-4">
+                    <h1 class="fw-bold mb-2">Book your appointment online</h1>
+                    <p class="lead mb-0">Choose a specialty, a doctor and a free time slot. Confirmation in seconds.</p>
+                </div>
+                <div t-if="error == 'taken'" class="alert alert-warning">This time slot was just taken. Please choose another one.</div>
+                <t t-call="clinic_management.booking_steps">
+                    <t t-set="step" t-value="3 if doctor else (2 if specialty else 1)"/>
+                </t>
+
+                <!-- Step 1: specialties -->
+                <div t-if="not specialty" class="row g-3">
+                    <div t-if="not specialties" class="col-12"><div class="alert alert-info">Online booking is not available yet.</div></div>
+                    <div t-foreach="specialties" t-as="sp" class="col-6 col-md-4 col-lg-3">
+                        <a t-attf-href="/clinic/book?specialty_id=#{sp.id}" class="cl-card p-3 h-100 text-center">
+                            <span class="cl-icon mb-2"><i t-attf-class="fa #{sp.icon or 'fa-stethoscope'}"/></span>
+                            <div class="fw-bold" t-out="sp.name"/>
+                            <div class="small text-muted" t-out="sp.description or ''"/>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Step 2: doctors -->
+                <div t-if="specialty and not doctor">
+                    <a href="/clinic/book" class="btn btn-link px-0 mb-2"><i class="fa fa-arrow-left me-1"/>All specialties</a>
+                    <h4 class="mb-3" t-out="specialty.name"/>
+                    <div class="row g-3">
+                        <div t-foreach="doctors" t-as="doc" class="col-md-6">
+                            <a t-attf-href="/clinic/book?doctor_id=#{doc.id}" class="cl-card p-3 d-flex gap-3 align-items-center">
+                                <img t-if="doc.image_128" class="cl-avatar" t-att-src="image_data_uri(doc.image_128)" alt=""/>
+                                <span t-else="" class="cl-icon"><i class="fa fa-user-md"/></span>
+                                <div class="flex-grow-1">
+                                    <div class="fw-bold" t-out="doc.name"/>
+                                    <div class="small text-muted"><t t-out="doc.title or ''"/> <t t-if="doc.languages">· <t t-out="doc.languages"/></t></div>
+                                    <div class="small mt-1">
+                                        <span t-if="doc.consultation_product_id" class="badge text-bg-light"><t t-out="doc.consultation_fee" t-options="{'widget': 'monetary', 'display_currency': doc.company_id.currency_id or website.company_id.currency_id}"/></span>
+                                        <span t-if="doc.offers_teleconsult" class="badge text-bg-info"><i class="fa fa-video-camera me-1"/>Video</span>
+                                    </div>
+                                </div>
+                                <i class="fa fa-chevron-right text-muted"/>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3: day and slot -->
+                <div t-if="doctor">
+                    <a t-attf-href="/clinic/book?specialty_id=#{doctor.specialty_id.id}" class="btn btn-link px-0 mb-2"><i class="fa fa-arrow-left me-1"/>Other doctors</a>
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <img t-if="doctor.image_128" class="cl-avatar" t-att-src="image_data_uri(doctor.image_128)" alt=""/>
+                        <div>
+                            <h4 class="mb-0" t-out="doctor.name"/>
+                            <div class="text-muted"><t t-out="doctor.title or ''"/> · <t t-out="doctor.specialty_id.name"/></div>
+                        </div>
+                    </div>
+                    <div t-if="doctor.bio" class="mb-3 small text-muted" t-out="doctor.bio"/>
+                    <div t-if="not days" class="alert alert-info">No working days in the booking period.</div>
+                    <div class="cl-days mb-3">
+                        <a t-foreach="days" t-as="d" t-attf-href="/clinic/book?doctor_id=#{doctor.id}&amp;date=#{d}" t-attf-class="cl-day #{'active' if d == day else ''}">
+                            <div class="small" t-out="d.strftime('%a')"/>
+                            <div class="fs-5 fw-bold" t-out="d.day"/>
+                            <div class="small" t-out="d.strftime('%b')"/>
+                        </a>
+                    </div>
+                    <t t-if="day">
+                        <div t-if="not slots" class="alert alert-light border">No free time on this day. Please choose another day.</div>
+                        <t t-foreach="[('am', 'Morning'), ('pm', 'Afternoon &amp; evening')]" t-as="period">
+                            <t t-set="period_slots" t-value="[s for s in slots if s['period'] == period[0]]"/>
+                            <div t-if="period_slots" class="mb-3">
+                                <div class="fw-bold mb-2" t-out="period[1]"/>
+                                <div class="d-flex flex-wrap gap-2">
+                                    <a t-foreach="period_slots" t-as="s" t-attf-href="/clinic/book/confirm?doctor_id=#{doctor.id}&amp;start=#{s['value']}" class="btn btn-outline-primary cl-slot" t-out="s['label']"/>
+                                </div>
+                            </div>
+                        </t>
+                    </t>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="booking_confirm" name="Clinic booking confirmation form">
+        <t t-call="website.layout">
+            <t t-set="title">Confirm your appointment</t>
+            <t t-call="clinic_management.clinic_web_style"/>
+            <div class="o_clinic_web container py-4" style="max-width: 760px;">
+                <t t-call="clinic_management.booking_steps"><t t-set="step" t-value="4"/></t>
+                <div class="cl-card p-3 mb-4 d-flex gap-3 align-items-center selected">
+                    <span class="cl-icon"><i class="fa fa-calendar-check-o"/></span>
+                    <div>
+                        <div class="fw-bold"><t t-out="doctor.name"/> · <t t-out="doctor.specialty_id.name"/></div>
+                        <div><t t-out="local_start.strftime('%A %d/%m/%Y')"/> - <strong t-out="local_start.strftime('%H:%M')"/></div>
+                    </div>
+                    <a t-attf-href="/clinic/book?doctor_id=#{doctor.id}" class="ms-auto btn btn-link">Change</a>
+                </div>
+                <div t-if="error" class="alert alert-danger" t-out="error"/>
+                <form action="/clinic/book/submit" method="post" class="cl-card p-4">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="hidden" name="doctor_id" t-att-value="doctor.id"/>
+                    <input type="hidden" name="start" t-att-value="start"/>
+                    <input type="text" name="website_hp" class="d-none" tabindex="-1" autocomplete="off"/>
+                    <t t-if="patients">
+                        <label class="form-label fw-bold">Who is the appointment for?</label>
+                        <div class="mb-3">
+                            <div t-foreach="patients" t-as="p" class="form-check">
+                                <input class="form-check-input" type="radio" name="patient_id" t-att-id="'pat_%s' % p.id" t-att-value="p.id" t-att-checked="p_first or str(p.id) == form.get('patient_id')"/>
+                                <label class="form-check-label" t-att-for="'pat_%s' % p.id"><t t-out="p.name"/> <span class="text-muted small" t-out="p.file_no"/></label>
+                            </div>
+                            <div class="form-check">
+                                <input class="form-check-input" type="radio" name="patient_id" id="pat_new" value="0"/>
+                                <label class="form-check-label" for="pat_new">A family member (new file)</label>
+                            </div>
+                        </div>
+                        <div class="small text-muted mb-2">For a family member, fill in the details below.</div>
+                    </t>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label" for="cl_name">Full name</label>
+                            <input id="cl_name" type="text" name="name" class="form-control" t-att-value="form.get('name') or (not patients and partner and partner.name) or ''" t-att-required="not patients"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="cl_nid">National ID / Iqama</label>
+                            <input id="cl_nid" type="text" name="national_id" class="form-control" inputmode="numeric" maxlength="10" t-att-value="form.get('national_id', '')" t-att-required="not patients"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="cl_phone">Mobile</label>
+                            <input id="cl_phone" type="tel" name="phone" class="form-control" placeholder="05XXXXXXXX" t-att-value="form.get('phone') or (partner and partner.phone) or ''" t-att-required="not patients"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="cl_email">Email (optional)</label>
+                            <input id="cl_email" type="email" name="email" class="form-control" t-att-value="form.get('email') or (partner and partner.email) or ''"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="cl_birth">Date of birth</label>
+                            <input id="cl_birth" type="date" name="birthdate" class="form-control" t-att-value="form.get('birthdate', '')"/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label" for="cl_gender">Gender</label>
+                            <select id="cl_gender" name="gender" class="form-select">
+                                <option value="">-</option>
+                                <option value="male" t-att-selected="form.get('gender') == 'male'">Male</option>
+                                <option value="female" t-att-selected="form.get('gender') == 'female'">Female</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label" for="cl_reason">Reason for visit (optional)</label>
+                            <input id="cl_reason" type="text" name="reason" class="form-control" maxlength="200" t-att-value="form.get('reason', '')"/>
+                        </div>
+                        <div t-if="doctor.offers_teleconsult" class="col-12 form-check ms-2">
+                            <input class="form-check-input" type="checkbox" name="tele" id="cl_tele" value="1" t-att-checked="form.get('tele')"/>
+                            <label class="form-check-label" for="cl_tele"><i class="fa fa-video-camera me-1"/>Video consultation instead of a clinic visit</label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-lg w-100 mt-4">Confirm Appointment</button>
+                </form>
+            </div>
+        </t>
+    </template>
+
+    <template id="booking_done" name="Clinic booking done">
+        <t t-call="website.layout">
+            <t t-set="title">Your appointment</t>
+            <t t-call="clinic_management.clinic_web_style"/>
+            <div class="o_clinic_web container py-5 text-center" style="max-width: 640px;">
+                <t t-if="appt.state in ('draft', 'confirmed')">
+                    <div class="cl-icon mb-3" style="width: 84px; height: 84px; font-size: 2.4rem;"><i class="fa fa-check"/></div>
+                    <h2 t-if="appt.state == 'confirmed'">Your appointment is confirmed</h2>
+                    <h2 t-else="">Your request was received</h2>
+                    <p t-if="appt.state == 'draft'" class="text-muted">Reception will confirm it shortly.</p>
+                </t>
+                <h2 t-elif="appt.state == 'cancel'" class="text-danger">This appointment is cancelled</h2>
+                <h2 t-else="" t-field="appt.state"/>
+                <div class="cl-card p-4 my-4 text-start">
+                    <div class="d-flex justify-content-between"><span class="text-muted">Reference</span><strong t-out="appt.name"/></div>
+                    <hr/>
+                    <div class="d-flex justify-content-between"><span class="text-muted">Patient</span><span t-out="appt.patient_id.name"/></div>
+                    <div class="d-flex justify-content-between"><span class="text-muted">Doctor</span><span><t t-out="appt.doctor_id.name"/> · <t t-out="appt.specialty_id.name"/></span></div>
+                    <div class="d-flex justify-content-between"><span class="text-muted">Date &amp; time</span><strong t-out="appt._local_start_str()"/></div>
+                    <div t-if="appt.room_id" class="d-flex justify-content-between"><span class="text-muted">Room</span><span t-out="appt.room_id.name"/></div>
+                    <div t-if="appt.video_url and appt.state in ('draft', 'confirmed')" class="mt-3">
+                        <a t-att-href="appt.video_url" target="_blank" class="btn btn-info w-100"><i class="fa fa-video-camera me-1"/>Join video consultation</a>
+                    </div>
+                </div>
+                <p class="text-muted small">Please arrive 10 minutes early and bring your ID and insurance card.</p>
+                <form t-if="appt.state in ('draft', 'confirmed')" t-attf-action="/clinic/appointment/#{appt.id}/cancel" method="post"
+                      onsubmit="return confirm('Cancel this appointment?');">
+                    <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                    <input type="hidden" name="access_token" t-att-value="access_token"/>
+                    <button type="submit" class="btn btn-outline-danger">Cancel appointment</button>
+                </form>
+                <a href="/clinic/book" class="btn btn-link mt-2">Book another appointment</a>
+            </div>
+        </t>
+    </template>
+
+    <template id="verify_page" name="Clinic document verification">
+        <t t-call="website.layout">
+            <t t-set="title">Document Verification</t>
+            <t t-call="clinic_management.clinic_web_style"/>
+            <div class="o_clinic_web container py-5" style="max-width: 640px;">
+                <div t-if="valid" class="cl-card p-4 text-center">
+                    <div class="cl-icon mb-3" style="width: 84px; height: 84px; font-size: 2.4rem; color: #198754;"><i class="fa fa-shield"/></div>
+                    <h2 class="text-success">Valid document</h2>
+                    <p class="text-muted">This document was issued by <strong t-out="record.company_id.name"/>.</p>
+                    <div class="text-start mt-3">
+                        <div class="d-flex justify-content-between"><span class="text-muted">Reference</span><strong t-out="record.name"/></div>
+                        <div class="d-flex justify-content-between"><span class="text-muted">Patient</span><span t-out="record.patient_id.name[:1] + '***' + (record.patient_id.name.split()[-1][-1:] if record.patient_id.name else '')"/></div>
+                        <div class="d-flex justify-content-between"><span class="text-muted">Doctor</span><span t-out="record.doctor_id.name"/></div>
+                        <div class="d-flex justify-content-between"><span class="text-muted">Date</span><span t-field="record.date"/></div>
+                        <t t-if="kind == 'certificate' and record.certificate_type == 'sick_leave'">
+                            <div class="d-flex justify-content-between"><span class="text-muted">Leave</span><span><t t-out="record.date_from"/> → <t t-out="record.date_to"/> (<t t-out="record.days"/>)</span></div>
+                        </t>
+                    </div>
+                </div>
+                <div t-else="" class="cl-card p-4 text-center">
+                    <div class="cl-icon mb-3" style="width: 84px; height: 84px; font-size: 2.4rem; color: #dc3545; background: #fde8ea;"><i class="fa fa-times"/></div>
+                    <h2 class="text-danger">Document not valid</h2>
+                    <p class="text-muted">We could not find a valid document for this code, or it was cancelled.</p>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="queue_screen" name="Clinic calling screen">
+        <t t-call="web.layout">
+            <t t-set="title">Calling Screen</t>
+            <t t-set="head">
+                <t t-call-assets="web.assets_frontend" t-js="false"/>
+                <style>
+                    body { background: #0b2530; color: #fff; font-family: system-ui, "Segoe UI", Tahoma, sans-serif; overflow: hidden; }
+                    .q-wrap { display: grid; grid-template-columns: 2fr 1fr; gap: 1.5rem; height: 100vh; padding: 1.5rem; }
+                    .q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
+                    .q-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1rem; }
+                    .q-card { background: #12394a; border-radius: 1.25rem; padding: 1.25rem; }
+                    .q-num { font-size: 4.5rem; font-weight: 800; line-height: 1; color: #5ee2d4; }
+                    .q-waiting span { display: inline-block; background: #1d5165; border-radius: .5rem; padding: .15rem .6rem; margin: .15rem; font-size: 1.2rem; }
+                    .q-call { background: linear-gradient(160deg, #0e7c86, #14a3a8); border-radius: 1.5rem; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 2rem; }
+                    .q-call .q-big { font-size: 10rem; font-weight: 900; line-height: 1; }
+                    .q-flash { animation: qflash 1s ease-in-out 3; }
+                    @keyframes qflash { 50% { transform: scale(1.08); background: #f4b400; } }
+                    .q-clock { font-size: 2rem; font-weight: 700; }
+                </style>
+            </t>
+            <div class="q-wrap" t-att-data-sound-label="'Patient number'">
+                <div>
+                    <div class="q-head">
+                        <h1 class="m-0" t-out="company.name"/>
+                        <div class="q-clock" id="q_clock"/>
+                    </div>
+                    <div class="q-grid" id="q_grid"/>
+                    <p id="q_empty" class="mt-5 fs-3 text-center opacity-50">No patients waiting</p>
+                </div>
+                <div class="q-call" id="q_call">
+                    <div class="fs-3 opacity-75">Now calling</div>
+                    <div class="q-big" id="q_call_number">—</div>
+                    <div class="fs-2" id="q_call_doctor"/>
+                    <div class="fs-3 opacity-75" id="q_call_room"/>
+                    <button id="q_sound" class="btn btn-light mt-4"><i class="fa fa-volume-up me-1"/>Enable sound</button>
+                </div>
+            </div>
+            <script type="text/javascript" src="/clinic_management/static/src/queue/queue_screen.js"/>
+        </t>
+    </template>
+</odoo>

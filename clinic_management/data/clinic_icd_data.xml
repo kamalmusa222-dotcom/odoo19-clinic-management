@@ -1,0 +1,683 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="icd_a09" model="clinic.icd">
+        <field name="code">A09</field>
+        <field name="name">Infectious gastroenteritis and colitis</field>
+        <field name="name_ar">التهاب المعدة والأمعاء المعدي</field>
+        <field name="chapter">Infectious</field>
+    </record>
+    <record id="icd_b34_9" model="clinic.icd">
+        <field name="code">B34.9</field>
+        <field name="name">Viral infection, unspecified</field>
+        <field name="name_ar">عدوى فيروسية غير محددة</field>
+        <field name="chapter">Infectious</field>
+    </record>
+    <record id="icd_b35_3" model="clinic.icd">
+        <field name="code">B35.3</field>
+        <field name="name">Tinea pedis</field>
+        <field name="name_ar">سعفة القدم</field>
+        <field name="chapter">Infectious</field>
+    </record>
+    <record id="icd_b37_3" model="clinic.icd">
+        <field name="code">B37.3</field>
+        <field name="name">Candidiasis of vulva and vagina</field>
+        <field name="name_ar">داء المبيضات المهبلي</field>
+        <field name="chapter">Infectious</field>
+    </record>
+    <record id="icd_d50_9" model="clinic.icd">
+        <field name="code">D50.9</field>
+        <field name="name">Iron deficiency anemia, unspecified</field>
+        <field name="name_ar">فقر الدم بنقص الحديد</field>
+        <field name="chapter">Blood</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_d56_3" model="clinic.icd">
+        <field name="code">D56.3</field>
+        <field name="name">Thalassemia minor</field>
+        <field name="name_ar">الثلاسيميا الصغرى</field>
+        <field name="chapter">Blood</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_d57_1" model="clinic.icd">
+        <field name="code">D57.1</field>
+        <field name="name">Sickle-cell disease without crisis</field>
+        <field name="name_ar">فقر الدم المنجلي دون نوبة</field>
+        <field name="chapter">Blood</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_e03_9" model="clinic.icd">
+        <field name="code">E03.9</field>
+        <field name="name">Hypothyroidism, unspecified</field>
+        <field name="name_ar">قصور الغدة الدرقية</field>
+        <field name="chapter">Endocrine</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_e05_9" model="clinic.icd">
+        <field name="code">E05.9</field>
+        <field name="name">Thyrotoxicosis, unspecified</field>
+        <field name="name_ar">فرط نشاط الغدة الدرقية</field>
+        <field name="chapter">Endocrine</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_e10_9" model="clinic.icd">
+        <field name="code">E10.9</field>
+        <field name="name">Type 1 diabetes mellitus without complications</field>
+        <field name="name_ar">السكري النوع الأول دون مضاعفات</field>
+        <field name="chapter">Endocrine</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_e11_9" model="clinic.icd">
+        <field name="code">E11.9</field>
+        <field name="name">Type 2 diabetes mellitus without complications</field>
+        <field name="name_ar">السكري النوع الثاني دون مضاعفات</field>
+        <field name="chapter">Endocrine</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_e11_65" model="clinic.icd">
+        <field name="code">E11.65</field>
+        <field name="name">Type 2 diabetes mellitus with hyperglycemia</field>
+        <field name="name_ar">السكري النوع الثاني مع ارتفاع السكر</field>
+        <field name="chapter">Endocrine</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_e28_2" model="clinic.icd">
+        <field name="code">E28.2</field>
+        <field name="name">Polycystic ovarian syndrome</field>
+        <field name="name_ar">متلازمة تكيس المبايض</field>
+        <field name="chapter">Endocrine</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_e55_9" model="clinic.icd">
+        <field name="code">E55.9</field>
+        <field name="name">Vitamin D deficiency, unspecified</field>
+        <field name="name_ar">نقص فيتامين د</field>
+        <field name="chapter">Endocrine</field>
+    </record>
+    <record id="icd_e66_9" model="clinic.icd">
+        <field name="code">E66.9</field>
+        <field name="name">Obesity, unspecified</field>
+        <field name="name_ar">السمنة</field>
+        <field name="chapter">Endocrine</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_e78_5" model="clinic.icd">
+        <field name="code">E78.5</field>
+        <field name="name">Hyperlipidemia, unspecified</field>
+        <field name="name_ar">ارتفاع الدهون في الدم</field>
+        <field name="chapter">Endocrine</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_f32_9" model="clinic.icd">
+        <field name="code">F32.9</field>
+        <field name="name">Major depressive disorder, single episode</field>
+        <field name="name_ar">اضطراب اكتئابي</field>
+        <field name="chapter">Mental</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_f41_1" model="clinic.icd">
+        <field name="code">F41.1</field>
+        <field name="name">Generalized anxiety disorder</field>
+        <field name="name_ar">اضطراب القلق العام</field>
+        <field name="chapter">Mental</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_f51_0" model="clinic.icd">
+        <field name="code">F51.0</field>
+        <field name="name">Insomnia not due to a substance</field>
+        <field name="name_ar">الأرق</field>
+        <field name="chapter">Mental</field>
+    </record>
+    <record id="icd_f90_0" model="clinic.icd">
+        <field name="code">F90.0</field>
+        <field name="name">ADHD, predominantly inattentive type</field>
+        <field name="name_ar">اضطراب فرط الحركة وتشتت الانتباه</field>
+        <field name="chapter">Mental</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_g43_9" model="clinic.icd">
+        <field name="code">G43.9</field>
+        <field name="name">Migraine, unspecified</field>
+        <field name="name_ar">الصداع النصفي</field>
+        <field name="chapter">Nervous</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_g44_2" model="clinic.icd">
+        <field name="code">G44.2</field>
+        <field name="name">Tension-type headache</field>
+        <field name="name_ar">صداع التوتر</field>
+        <field name="chapter">Nervous</field>
+    </record>
+    <record id="icd_g47_33" model="clinic.icd">
+        <field name="code">G47.33</field>
+        <field name="name">Obstructive sleep apnea</field>
+        <field name="name_ar">انقطاع النفس الانسدادي النومي</field>
+        <field name="chapter">Nervous</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_g56_0" model="clinic.icd">
+        <field name="code">G56.0</field>
+        <field name="name">Carpal tunnel syndrome</field>
+        <field name="name_ar">متلازمة النفق الرسغي</field>
+        <field name="chapter">Nervous</field>
+    </record>
+    <record id="icd_h10_9" model="clinic.icd">
+        <field name="code">H10.9</field>
+        <field name="name">Conjunctivitis, unspecified</field>
+        <field name="name_ar">التهاب الملتحمة</field>
+        <field name="chapter">Eye</field>
+    </record>
+    <record id="icd_h52_1" model="clinic.icd">
+        <field name="code">H52.1</field>
+        <field name="name">Myopia</field>
+        <field name="name_ar">قصر النظر</field>
+        <field name="chapter">Eye</field>
+    </record>
+    <record id="icd_h66_9" model="clinic.icd">
+        <field name="code">H66.9</field>
+        <field name="name">Otitis media, unspecified</field>
+        <field name="name_ar">التهاب الأذن الوسطى</field>
+        <field name="chapter">Ear</field>
+    </record>
+    <record id="icd_h60_9" model="clinic.icd">
+        <field name="code">H60.9</field>
+        <field name="name">Otitis externa, unspecified</field>
+        <field name="name_ar">التهاب الأذن الخارجية</field>
+        <field name="chapter">Ear</field>
+    </record>
+    <record id="icd_h61_2" model="clinic.icd">
+        <field name="code">H61.2</field>
+        <field name="name">Impacted cerumen</field>
+        <field name="name_ar">انسداد الأذن بالشمع</field>
+        <field name="chapter">Ear</field>
+    </record>
+    <record id="icd_i10" model="clinic.icd">
+        <field name="code">I10</field>
+        <field name="name">Essential (primary) hypertension</field>
+        <field name="name_ar">ارتفاع ضغط الدم الأساسي</field>
+        <field name="chapter">Circulatory</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_i20_9" model="clinic.icd">
+        <field name="code">I20.9</field>
+        <field name="name">Angina pectoris, unspecified</field>
+        <field name="name_ar">الذبحة الصدرية</field>
+        <field name="chapter">Circulatory</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_i25_10" model="clinic.icd">
+        <field name="code">I25.10</field>
+        <field name="name">Atherosclerotic heart disease</field>
+        <field name="name_ar">مرض الشريان التاجي</field>
+        <field name="chapter">Circulatory</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_i48_91" model="clinic.icd">
+        <field name="code">I48.91</field>
+        <field name="name">Atrial fibrillation, unspecified</field>
+        <field name="name_ar">الرجفان الأذيني</field>
+        <field name="chapter">Circulatory</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_i50_9" model="clinic.icd">
+        <field name="code">I50.9</field>
+        <field name="name">Heart failure, unspecified</field>
+        <field name="name_ar">قصور القلب</field>
+        <field name="chapter">Circulatory</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_i83_90" model="clinic.icd">
+        <field name="code">I83.90</field>
+        <field name="name">Varicose veins of lower extremities</field>
+        <field name="name_ar">دوالي الساقين</field>
+        <field name="chapter">Circulatory</field>
+    </record>
+    <record id="icd_i84_9" model="clinic.icd">
+        <field name="code">I84.9</field>
+        <field name="name">Hemorrhoids</field>
+        <field name="name_ar">البواسير</field>
+        <field name="chapter">Circulatory</field>
+    </record>
+    <record id="icd_j00" model="clinic.icd">
+        <field name="code">J00</field>
+        <field name="name">Acute nasopharyngitis (common cold)</field>
+        <field name="name_ar">الزكام (نزلة البرد)</field>
+        <field name="chapter">Respiratory</field>
+    </record>
+    <record id="icd_j01_90" model="clinic.icd">
+        <field name="code">J01.90</field>
+        <field name="name">Acute sinusitis, unspecified</field>
+        <field name="name_ar">التهاب الجيوب الأنفية الحاد</field>
+        <field name="chapter">Respiratory</field>
+    </record>
+    <record id="icd_j02_9" model="clinic.icd">
+        <field name="code">J02.9</field>
+        <field name="name">Acute pharyngitis, unspecified</field>
+        <field name="name_ar">التهاب البلعوم الحاد</field>
+        <field name="chapter">Respiratory</field>
+    </record>
+    <record id="icd_j03_90" model="clinic.icd">
+        <field name="code">J03.90</field>
+        <field name="name">Acute tonsillitis, unspecified</field>
+        <field name="name_ar">التهاب اللوزتين الحاد</field>
+        <field name="chapter">Respiratory</field>
+    </record>
+    <record id="icd_j06_9" model="clinic.icd">
+        <field name="code">J06.9</field>
+        <field name="name">Acute upper respiratory infection</field>
+        <field name="name_ar">التهاب الجهاز التنفسي العلوي الحاد</field>
+        <field name="chapter">Respiratory</field>
+    </record>
+    <record id="icd_j11_1" model="clinic.icd">
+        <field name="code">J11.1</field>
+        <field name="name">Influenza with respiratory manifestations</field>
+        <field name="name_ar">الإنفلونزا</field>
+        <field name="chapter">Respiratory</field>
+    </record>
+    <record id="icd_j18_9" model="clinic.icd">
+        <field name="code">J18.9</field>
+        <field name="name">Pneumonia, unspecified organism</field>
+        <field name="name_ar">الالتهاب الرئوي</field>
+        <field name="chapter">Respiratory</field>
+    </record>
+    <record id="icd_j20_9" model="clinic.icd">
+        <field name="code">J20.9</field>
+        <field name="name">Acute bronchitis, unspecified</field>
+        <field name="name_ar">التهاب الشعب الهوائية الحاد</field>
+        <field name="chapter">Respiratory</field>
+    </record>
+    <record id="icd_j30_9" model="clinic.icd">
+        <field name="code">J30.9</field>
+        <field name="name">Allergic rhinitis, unspecified</field>
+        <field name="name_ar">التهاب الأنف التحسسي</field>
+        <field name="chapter">Respiratory</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_j32_9" model="clinic.icd">
+        <field name="code">J32.9</field>
+        <field name="name">Chronic sinusitis, unspecified</field>
+        <field name="name_ar">التهاب الجيوب الأنفية المزمن</field>
+        <field name="chapter">Respiratory</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_j44_9" model="clinic.icd">
+        <field name="code">J44.9</field>
+        <field name="name">Chronic obstructive pulmonary disease</field>
+        <field name="name_ar">مرض الانسداد الرئوي المزمن</field>
+        <field name="chapter">Respiratory</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_j45_909" model="clinic.icd">
+        <field name="code">J45.909</field>
+        <field name="name">Asthma, uncomplicated</field>
+        <field name="name_ar">الربو</field>
+        <field name="chapter">Respiratory</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_k02_9" model="clinic.icd">
+        <field name="code">K02.9</field>
+        <field name="name">Dental caries, unspecified</field>
+        <field name="name_ar">تسوس الأسنان</field>
+        <field name="chapter">Digestive</field>
+    </record>
+    <record id="icd_k04_7" model="clinic.icd">
+        <field name="code">K04.7</field>
+        <field name="name">Periapical abscess without sinus</field>
+        <field name="name_ar">خراج سني</field>
+        <field name="chapter">Digestive</field>
+    </record>
+    <record id="icd_k05_1" model="clinic.icd">
+        <field name="code">K05.1</field>
+        <field name="name">Chronic gingivitis</field>
+        <field name="name_ar">التهاب اللثة المزمن</field>
+        <field name="chapter">Digestive</field>
+    </record>
+    <record id="icd_k21_9" model="clinic.icd">
+        <field name="code">K21.9</field>
+        <field name="name">Gastro-esophageal reflux disease</field>
+        <field name="name_ar">ارتجاع المريء</field>
+        <field name="chapter">Digestive</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_k29_70" model="clinic.icd">
+        <field name="code">K29.70</field>
+        <field name="name">Gastritis, unspecified</field>
+        <field name="name_ar">التهاب المعدة</field>
+        <field name="chapter">Digestive</field>
+    </record>
+    <record id="icd_k30" model="clinic.icd">
+        <field name="code">K30</field>
+        <field name="name">Functional dyspepsia</field>
+        <field name="name_ar">عسر الهضم الوظيفي</field>
+        <field name="chapter">Digestive</field>
+    </record>
+    <record id="icd_k52_9" model="clinic.icd">
+        <field name="code">K52.9</field>
+        <field name="name">Noninfective gastroenteritis and colitis</field>
+        <field name="name_ar">التهاب المعدة والأمعاء غير المعدي</field>
+        <field name="chapter">Digestive</field>
+    </record>
+    <record id="icd_k58_9" model="clinic.icd">
+        <field name="code">K58.9</field>
+        <field name="name">Irritable bowel syndrome</field>
+        <field name="name_ar">القولون العصبي</field>
+        <field name="chapter">Digestive</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_k59_00" model="clinic.icd">
+        <field name="code">K59.00</field>
+        <field name="name">Constipation, unspecified</field>
+        <field name="name_ar">الإمساك</field>
+        <field name="chapter">Digestive</field>
+    </record>
+    <record id="icd_k76_0" model="clinic.icd">
+        <field name="code">K76.0</field>
+        <field name="name">Fatty liver</field>
+        <field name="name_ar">الكبد الدهني</field>
+        <field name="chapter">Digestive</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_k80_20" model="clinic.icd">
+        <field name="code">K80.20</field>
+        <field name="name">Gallstones without cholecystitis</field>
+        <field name="name_ar">حصوات المرارة</field>
+        <field name="chapter">Digestive</field>
+    </record>
+    <record id="icd_l20_9" model="clinic.icd">
+        <field name="code">L20.9</field>
+        <field name="name">Atopic dermatitis, unspecified</field>
+        <field name="name_ar">التهاب الجلد التأتبي (الإكزيما)</field>
+        <field name="chapter">Skin</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_l21_9" model="clinic.icd">
+        <field name="code">L21.9</field>
+        <field name="name">Seborrheic dermatitis</field>
+        <field name="name_ar">التهاب الجلد الدهني</field>
+        <field name="chapter">Skin</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_l30_9" model="clinic.icd">
+        <field name="code">L30.9</field>
+        <field name="name">Dermatitis, unspecified</field>
+        <field name="name_ar">التهاب الجلد</field>
+        <field name="chapter">Skin</field>
+    </record>
+    <record id="icd_l40_0" model="clinic.icd">
+        <field name="code">L40.0</field>
+        <field name="name">Psoriasis vulgaris</field>
+        <field name="name_ar">الصدفية</field>
+        <field name="chapter">Skin</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_l50_9" model="clinic.icd">
+        <field name="code">L50.9</field>
+        <field name="name">Urticaria, unspecified</field>
+        <field name="name_ar">الشرى (الأرتيكاريا)</field>
+        <field name="chapter">Skin</field>
+    </record>
+    <record id="icd_l63_9" model="clinic.icd">
+        <field name="code">L63.9</field>
+        <field name="name">Alopecia areata</field>
+        <field name="name_ar">الثعلبة</field>
+        <field name="chapter">Skin</field>
+    </record>
+    <record id="icd_l70_0" model="clinic.icd">
+        <field name="code">L70.0</field>
+        <field name="name">Acne vulgaris</field>
+        <field name="name_ar">حب الشباب</field>
+        <field name="chapter">Skin</field>
+    </record>
+    <record id="icd_l80" model="clinic.icd">
+        <field name="code">L80</field>
+        <field name="name">Vitiligo</field>
+        <field name="name_ar">البهاق</field>
+        <field name="chapter">Skin</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_m17_9" model="clinic.icd">
+        <field name="code">M17.9</field>
+        <field name="name">Osteoarthritis of knee</field>
+        <field name="name_ar">خشونة الركبة</field>
+        <field name="chapter">Musculoskeletal</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_m25_50" model="clinic.icd">
+        <field name="code">M25.50</field>
+        <field name="name">Pain in joint, unspecified</field>
+        <field name="name_ar">ألم المفاصل</field>
+        <field name="chapter">Musculoskeletal</field>
+    </record>
+    <record id="icd_m54_2" model="clinic.icd">
+        <field name="code">M54.2</field>
+        <field name="name">Cervicalgia (neck pain)</field>
+        <field name="name_ar">ألم الرقبة</field>
+        <field name="chapter">Musculoskeletal</field>
+    </record>
+    <record id="icd_m54_5" model="clinic.icd">
+        <field name="code">M54.5</field>
+        <field name="name">Low back pain</field>
+        <field name="name_ar">ألم أسفل الظهر</field>
+        <field name="chapter">Musculoskeletal</field>
+    </record>
+    <record id="icd_m62_830" model="clinic.icd">
+        <field name="code">M62.830</field>
+        <field name="name">Muscle spasm of back</field>
+        <field name="name_ar">تشنج عضلات الظهر</field>
+        <field name="chapter">Musculoskeletal</field>
+    </record>
+    <record id="icd_m65_4" model="clinic.icd">
+        <field name="code">M65.4</field>
+        <field name="name">Radial styloid tenosynovitis (de Quervain)</field>
+        <field name="name_ar">التهاب غمد الوتر (دي كيرفان)</field>
+        <field name="chapter">Musculoskeletal</field>
+    </record>
+    <record id="icd_m75_10" model="clinic.icd">
+        <field name="code">M75.10</field>
+        <field name="name">Rotator cuff syndrome</field>
+        <field name="name_ar">متلازمة الكفة المدورة</field>
+        <field name="chapter">Musculoskeletal</field>
+    </record>
+    <record id="icd_m79_1" model="clinic.icd">
+        <field name="code">M79.1</field>
+        <field name="name">Myalgia</field>
+        <field name="name_ar">ألم العضلات</field>
+        <field name="chapter">Musculoskeletal</field>
+    </record>
+    <record id="icd_m81_0" model="clinic.icd">
+        <field name="code">M81.0</field>
+        <field name="name">Postmenopausal osteoporosis</field>
+        <field name="name_ar">هشاشة العظام بعد انقطاع الطمث</field>
+        <field name="chapter">Musculoskeletal</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_m10_9" model="clinic.icd">
+        <field name="code">M10.9</field>
+        <field name="name">Gout, unspecified</field>
+        <field name="name_ar">النقرس</field>
+        <field name="chapter">Musculoskeletal</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_m05_9" model="clinic.icd">
+        <field name="code">M05.9</field>
+        <field name="name">Rheumatoid arthritis</field>
+        <field name="name_ar">التهاب المفاصل الروماتويدي</field>
+        <field name="chapter">Musculoskeletal</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_n18_9" model="clinic.icd">
+        <field name="code">N18.9</field>
+        <field name="name">Chronic kidney disease, unspecified</field>
+        <field name="name_ar">مرض الكلى المزمن</field>
+        <field name="chapter">Genitourinary</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_n20_0" model="clinic.icd">
+        <field name="code">N20.0</field>
+        <field name="name">Calculus of kidney</field>
+        <field name="name_ar">حصوات الكلى</field>
+        <field name="chapter">Genitourinary</field>
+    </record>
+    <record id="icd_n39_0" model="clinic.icd">
+        <field name="code">N39.0</field>
+        <field name="name">Urinary tract infection, site not specified</field>
+        <field name="name_ar">التهاب المسالك البولية</field>
+        <field name="chapter">Genitourinary</field>
+    </record>
+    <record id="icd_n40_0" model="clinic.icd">
+        <field name="code">N40.0</field>
+        <field name="name">Benign prostatic hyperplasia</field>
+        <field name="name_ar">تضخم البروستاتا الحميد</field>
+        <field name="chapter">Genitourinary</field>
+        <field name="is_chronic" eval="True"/>
+    </record>
+    <record id="icd_n76_0" model="clinic.icd">
+        <field name="code">N76.0</field>
+        <field name="name">Acute vaginitis</field>
+        <field name="name_ar">التهاب المهبل الحاد</field>
+        <field name="chapter">Genitourinary</field>
+    </record>
+    <record id="icd_n92_6" model="clinic.icd">
+        <field name="code">N92.6</field>
+        <field name="name">Irregular menstruation</field>
+        <field name="name_ar">عدم انتظام الدورة الشهرية</field>
+        <field name="chapter">Genitourinary</field>
+    </record>
+    <record id="icd_n94_6" model="clinic.icd">
+        <field name="code">N94.6</field>
+        <field name="name">Dysmenorrhea</field>
+        <field name="name_ar">عسر الطمث</field>
+        <field name="chapter">Genitourinary</field>
+    </record>
+    <record id="icd_n97_9" model="clinic.icd">
+        <field name="code">N97.9</field>
+        <field name="name">Female infertility</field>
+        <field name="name_ar">العقم عند النساء</field>
+        <field name="chapter">Genitourinary</field>
+    </record>
+    <record id="icd_o21_0" model="clinic.icd">
+        <field name="code">O21.0</field>
+        <field name="name">Mild hyperemesis gravidarum</field>
+        <field name="name_ar">القيء الحملي</field>
+        <field name="chapter">Pregnancy</field>
+    </record>
+    <record id="icd_o24_419" model="clinic.icd">
+        <field name="code">O24.419</field>
+        <field name="name">Gestational diabetes</field>
+        <field name="name_ar">سكري الحمل</field>
+        <field name="chapter">Pregnancy</field>
+    </record>
+    <record id="icd_r05" model="clinic.icd">
+        <field name="code">R05</field>
+        <field name="name">Cough</field>
+        <field name="name_ar">السعال</field>
+        <field name="chapter">Symptoms</field>
+    </record>
+    <record id="icd_r10_9" model="clinic.icd">
+        <field name="code">R10.9</field>
+        <field name="name">Abdominal pain, unspecified</field>
+        <field name="name_ar">ألم البطن</field>
+        <field name="chapter">Symptoms</field>
+    </record>
+    <record id="icd_r11_2" model="clinic.icd">
+        <field name="code">R11.2</field>
+        <field name="name">Nausea with vomiting</field>
+        <field name="name_ar">غثيان مع قيء</field>
+        <field name="chapter">Symptoms</field>
+    </record>
+    <record id="icd_r42" model="clinic.icd">
+        <field name="code">R42</field>
+        <field name="name">Dizziness and giddiness</field>
+        <field name="name_ar">الدوخة</field>
+        <field name="chapter">Symptoms</field>
+    </record>
+    <record id="icd_r50_9" model="clinic.icd">
+        <field name="code">R50.9</field>
+        <field name="name">Fever, unspecified</field>
+        <field name="name_ar">الحمى</field>
+        <field name="chapter">Symptoms</field>
+    </record>
+    <record id="icd_r51" model="clinic.icd">
+        <field name="code">R51</field>
+        <field name="name">Headache</field>
+        <field name="name_ar">الصداع</field>
+        <field name="chapter">Symptoms</field>
+    </record>
+    <record id="icd_r53_83" model="clinic.icd">
+        <field name="code">R53.83</field>
+        <field name="name">Fatigue</field>
+        <field name="name_ar">التعب والإرهاق</field>
+        <field name="chapter">Symptoms</field>
+    </record>
+    <record id="icd_r07_9" model="clinic.icd">
+        <field name="code">R07.9</field>
+        <field name="name">Chest pain, unspecified</field>
+        <field name="name_ar">ألم الصدر</field>
+        <field name="chapter">Symptoms</field>
+    </record>
+    <record id="icd_s93_4" model="clinic.icd">
+        <field name="code">S93.4</field>
+        <field name="name">Sprain of ankle</field>
+        <field name="name_ar">التواء الكاحل</field>
+        <field name="chapter">Injury</field>
+    </record>
+    <record id="icd_s61_4" model="clinic.icd">
+        <field name="code">S61.4</field>
+        <field name="name">Open wound of hand</field>
+        <field name="name_ar">جرح مفتوح في اليد</field>
+        <field name="chapter">Injury</field>
+    </record>
+    <record id="icd_t78_40" model="clinic.icd">
+        <field name="code">T78.40</field>
+        <field name="name">Allergy, unspecified</field>
+        <field name="name_ar">حساسية غير محددة</field>
+        <field name="chapter">Injury</field>
+    </record>
+    <record id="icd_z00_0" model="clinic.icd">
+        <field name="code">Z00.0</field>
+        <field name="name">General adult medical examination</field>
+        <field name="name_ar">فحص طبي عام للبالغين</field>
+        <field name="chapter">Factors</field>
+    </record>
+    <record id="icd_z00_1" model="clinic.icd">
+        <field name="code">Z00.1</field>
+        <field name="name">Routine child health examination</field>
+        <field name="name_ar">فحص صحة الطفل الدوري</field>
+        <field name="chapter">Factors</field>
+    </record>
+    <record id="icd_z01_0" model="clinic.icd">
+        <field name="code">Z01.0</field>
+        <field name="name">Examination of eyes and vision</field>
+        <field name="name_ar">فحص العين والنظر</field>
+        <field name="chapter">Factors</field>
+    </record>
+    <record id="icd_z02_7" model="clinic.icd">
+        <field name="code">Z02.7</field>
+        <field name="name">Issue of medical certificate</field>
+        <field name="name_ar">إصدار شهادة طبية</field>
+        <field name="chapter">Factors</field>
+    </record>
+    <record id="icd_z23" model="clinic.icd">
+        <field name="code">Z23</field>
+        <field name="name">Encounter for immunization</field>
+        <field name="name_ar">زيارة للتطعيم</field>
+        <field name="chapter">Factors</field>
+    </record>
+    <record id="icd_z34_90" model="clinic.icd">
+        <field name="code">Z34.90</field>
+        <field name="name">Supervision of normal pregnancy</field>
+        <field name="name_ar">متابعة حمل طبيعي</field>
+        <field name="chapter">Factors</field>
+    </record>
+    <record id="icd_z71_3" model="clinic.icd">
+        <field name="code">Z71.3</field>
+        <field name="name">Dietary counseling</field>
+        <field name="name_ar">استشارة غذائية</field>
+        <field name="chapter">Factors</field>
+    </record>
+    <record id="icd_u07_1" model="clinic.icd">
+        <field name="code">U07.1</field>
+        <field name="name">COVID-19, virus identified</field>
+        <field name="name_ar">كوفيد-19 (مؤكد)</field>
+        <field name="chapter">Special</field>
+    </record>
+</odoo>

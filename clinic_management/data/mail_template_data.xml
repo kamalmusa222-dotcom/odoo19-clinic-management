@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="mail_template_appointment_confirmed" model="mail.template">
+        <field name="name">Clinic: Appointment Confirmed</field>
+        <field name="model_id" ref="model_clinic_appointment"/>
+        <field name="subject">Appointment {{ object.name }} confirmed</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px;">
+    <p>Dear <t t-out="object.patient_id.name or ''">Patient</t>,</p>
+    <p>Your appointment is confirmed:</p>
+    <table style="border-collapse: collapse;">
+        <tr><td style="padding: 4px 12px 4px 0;"><b>Reference</b></td><td t-out="object.name or ''">APT/0001</td></tr>
+        <tr><td style="padding: 4px 12px 4px 0;"><b>Doctor</b></td><td><t t-out="object.doctor_id.name or ''">Dr.</t> (<t t-out="object.specialty_id.name or ''">Specialty</t>)</td></tr>
+        <tr><td style="padding: 4px 12px 4px 0;"><b>Date &amp; time</b></td><td t-out="object._local_start_str()">2026-01-01 10:00</td></tr>
+        <tr t-if="object.room_id"><td style="padding: 4px 12px 4px 0;"><b>Room</b></td><td t-out="object.room_id.name or ''">Room 1</td></tr>
+    </table>
+    <p t-if="object.video_url">Join the video consultation here: <a t-att-href="object.video_url" t-out="object.video_url">link</a></p>
+    <p>Please arrive 10 minutes early and bring your ID and insurance card.</p>
+    <p>You can view or cancel the appointment from <a t-att-href="object.get_base_url() + object.get_portal_url()">your account</a>.</p>
+    <p><t t-out="object.company_id.name or ''">Clinic</t></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_appointment_reminder" model="mail.template">
+        <field name="name">Clinic: Appointment Reminder</field>
+        <field name="model_id" ref="model_clinic_appointment"/>
+        <field name="subject">Reminder: appointment {{ object.name }}</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px;">
+    <p>Dear <t t-out="object.patient_id.name or ''">Patient</t>,</p>
+    <p>This is a reminder of your appointment with <b t-out="object.doctor_id.name or ''">Dr.</b> on <b t-out="object._local_start_str()">date</b>.</p>
+    <p t-if="object.video_url">Video link: <a t-att-href="object.video_url" t-out="object.video_url">link</a></p>
+    <p>If you cannot come, please cancel it from <a t-att-href="object.get_base_url() + object.get_portal_url()">your account</a> so another patient can use the slot.</p>
+    <p><t t-out="object.company_id.name or ''">Clinic</t></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_appointment_cancelled" model="mail.template">
+        <field name="name">Clinic: Appointment Cancelled</field>
+        <field name="model_id" ref="model_clinic_appointment"/>
+        <field name="subject">Appointment {{ object.name }} cancelled</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px;">
+    <p>Dear <t t-out="object.patient_id.name or ''">Patient</t>,</p>
+    <p>Your appointment <b t-out="object.name or ''">APT</b> with <t t-out="object.doctor_id.name or ''">Dr.</t> on <t t-out="object._local_start_str()">date</t> has been cancelled.</p>
+    <p>You can book a new appointment online at <a t-att-href="object.get_base_url() + '/clinic/book'">our booking page</a>.</p>
+    <p><t t-out="object.company_id.name or ''">Clinic</t></p>
+</div>
+        </field>
+    </record>
+
+    <record id="mail_template_lab_ready" model="mail.template">
+        <field name="name">Clinic: Results Ready</field>
+        <field name="model_id" ref="model_clinic_lab_request"/>
+        <field name="subject">Your results {{ object.name }} are ready</field>
+        <field name="partner_to">{{ object.partner_id.id }}</field>
+        <field name="lang">{{ object.partner_id.lang }}</field>
+        <field name="auto_delete" eval="True"/>
+        <field name="body_html" type="html">
+<div style="font-family: Arial, sans-serif; font-size: 14px;">
+    <p>Dear <t t-out="object.patient_id.name or ''">Patient</t>,</p>
+    <p>The results of <b t-out="object.name or ''">LAB</b> are ready. You can view them in <a t-att-href="object.get_base_url() + '/my/clinic'">your patient account</a>, and your doctor will discuss them with you.</p>
+    <p><t t-out="object.company_id.name or ''">Clinic</t></p>
+</div>
+        </field>
+    </record>
+</odoo>

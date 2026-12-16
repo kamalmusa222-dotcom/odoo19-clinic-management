@@ -1,0 +1,95 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* clinic_pharmacy
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0-20261018\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-16 21:25+0000\n"
+"PO-Revision-Date: 2026-12-16 21:25+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 && n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
+
+#. module: clinic_pharmacy
+#. odoo-python
+#: code:addons/_dev/clinic_pharmacy/models/clinic_prescription.py:0
+#: code:addons/clinic_pharmacy/models/clinic_prescription.py:0
+msgid "%(med)s: patient is allergic to %(allergy)s"
+msgstr "%(med)s: المريض لديه حساسية من %(allergy)s"
+
+#. module: clinic_pharmacy
+#: model_terms:ir.ui.view,arch_db:clinic_pharmacy.view_clinic_prescription_form_pharmacy
+msgid "<span class=\"o_stat_text\">Pharmacy</span>"
+msgstr "<span class=\"o_stat_text\">الصيدلية</span>"
+
+#. module: clinic_pharmacy
+#: model:ir.model.fields.selection,name:clinic_pharmacy.selection__pharmacy_prescription__source__clinic
+msgid "Clinic"
+msgstr "العيادة"
+
+#. module: clinic_pharmacy
+#: model:ir.model.fields,field_description:clinic_pharmacy.field_pharmacy_prescription__clinic_prescription_id
+msgid "Clinic Prescription"
+msgstr "وصفة العيادة"
+
+#. module: clinic_pharmacy
+#: model:ir.model.fields,field_description:clinic_pharmacy.field_clinic_prescription__display_name
+#: model:ir.model.fields,field_description:clinic_pharmacy.field_clinic_prescription_line__display_name
+#: model:ir.model.fields,field_description:clinic_pharmacy.field_pharmacy_prescription__display_name
+msgid "Display Name"
+msgstr "اسم العرض"
+
+#. module: clinic_pharmacy
+#: model:ir.model.fields,field_description:clinic_pharmacy.field_clinic_prescription__id
+#: model:ir.model.fields,field_description:clinic_pharmacy.field_clinic_prescription_line__id
+#: model:ir.model.fields,field_description:clinic_pharmacy.field_pharmacy_prescription__id
+msgid "ID"
+msgstr "المُعرف"
+
+#. module: clinic_pharmacy
+#: model:ir.model,name:clinic_pharmacy.model_clinic_prescription
+msgid "Medical Prescription"
+msgstr "وصفة طبية"
+
+#. module: clinic_pharmacy
+#: model:ir.model.fields,field_description:clinic_pharmacy.field_clinic_prescription_line__product_id
+msgid "Medicine"
+msgstr "الدواء"
+
+#. module: clinic_pharmacy
+#: model:ir.model.fields,field_description:clinic_pharmacy.field_clinic_prescription__pharmacy_prescription_id
+msgid "Pharmacy Prescription"
+msgstr "وصفة الصيدلية"
+
+#. module: clinic_pharmacy
+#: model:ir.model.fields,field_description:clinic_pharmacy.field_clinic_prescription__pharmacy_state
+msgid "Pharmacy Status"
+msgstr "حالة الصيدلية"
+
+#. module: clinic_pharmacy
+#: model:ir.model,name:clinic_pharmacy.model_pharmacy_prescription
+msgid "Prescription"
+msgstr "الوصفة الطبية"
+
+#. module: clinic_pharmacy
+#: model:ir.model,name:clinic_pharmacy.model_clinic_prescription_line
+msgid "Prescription Line"
+msgstr "بند الوصفة"
+
+#. module: clinic_pharmacy
+#. odoo-python
+#: code:addons/_dev/clinic_pharmacy/models/clinic_prescription.py:0
+#: code:addons/clinic_pharmacy/models/clinic_prescription.py:0
+msgid "Sent to the pharmacy as %s."
+msgstr "أُرسلت إلى الصيدلية برقم %s."
+
+#. module: clinic_pharmacy
+#: model:ir.model.fields,field_description:clinic_pharmacy.field_pharmacy_prescription__source
+msgid "Source"
+msgstr "المصدر"

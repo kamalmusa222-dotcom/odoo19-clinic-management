@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="ir_cron_clinic_reminders" model="ir.cron">
+        <field name="name">Clinic: appointment reminders</field>
+        <field name="model_id" ref="model_clinic_appointment"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_reminders()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_clinic_no_show" model="ir.cron">
+        <field name="name">Clinic: mark no-shows</field>
+        <field name="model_id" ref="model_clinic_appointment"/>
+        <field name="state">code</field>
+        <field name="code">model._cron_no_show()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">hours</field>
+        <field name="active" eval="True"/>
+    </record>
+    <record id="ir_cron_clinic_packages" model="ir.cron">
+        <field name="name">Clinic: expire treatment packages</field>
+        <field name="model_id" ref="model_clinic_package_subscription"/>
+        <field name="state">code</field>
+        <field name="code">model.search([('state', '=', 'active')])._check_completion()</field>
+        <field name="interval_number">1</field>
+        <field name="interval_type">days</field>
+        <field name="active" eval="True"/>
+    </record>
+</odoo>

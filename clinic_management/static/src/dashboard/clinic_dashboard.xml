@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="clinic_management.Dashboard">
+        <div class="o_action o_cl_action">
+        <Layout display="{ controlPanel: {} }">
+            <t t-set-slot="layout-buttons">
+                <button class="btn btn-primary me-2" t-on-click="() => this.newAppointment()">
+                    <i class="fa fa-calendar-plus-o me-1"/>New Appointment
+                </button>
+                <button class="btn btn-secondary me-2" t-on-click="() => this.newPatient()">
+                    <i class="fa fa-user-plus me-1"/>New Patient
+                </button>
+                <button class="btn btn-secondary" t-on-click="() => this.load()" title="Refresh">
+                    <i t-attf-class="fa fa-refresh #{state.loading ? 'fa-spin' : ''}"/>
+                </button>
+            </t>
+            <div class="o_cl">
+                <t t-if="!state.data">
+                    <div class="o_cl_loading"><i class="fa fa-circle-o-notch fa-spin fa-2x"/></div>
+                </t>
+                <t t-else="">
+                    <t t-set="d" t-value="state.data"/>
+                    <t t-set="k" t-value="d.kpis"/>
+
+                    <section class="o_cl_hero">
+                        <div>
+                            <span class="o_cl_eyebrow" t-if="d.doctor_name" t-esc="d.doctor_name"/>
+                            <h1><t t-esc="greeting"/>, <t t-esc="d.user_name"/></h1>
+                            <p>
+                                <b t-esc="k.today_total"/> appointments today ·
+                                <b t-esc="k.waiting"/> waiting ·
+                                <b t-esc="k.in_consultation"/> in consultation
+                            </p>
+                        </div>
+                        <div class="o_cl_ring" t-att-style="progressStyle">
+                            <div><span t-esc="progressPct"/>%<small>done</small></div>
+                        </div>
+                    </section>
+
+                    <section class="o_cl_kpis">
+                        <div class="o_cl_kpi" t-on-click="() => this.open('clinic_management.action_clinic_queue')">
+                            <i class="fa fa-users o_cl_i_blue"/>
+                            <span class="o_cl_kpi_value" t-esc="k.waiting"/>
+                            <span>Waiting now</span>
+                        </div>
+                        <div class="o_cl_kpi">
+                            <i class="fa fa-hourglass-half o_cl_i_amber"/>
+                            <span class="o_cl_kpi_value"><t t-esc="k.avg_wait"/> <small>min</small></span>
+                            <span>Average wait today</span>
+                        </div>
+                        <div class="o_cl_kpi">
+                            <i class="fa fa-check-circle o_cl_i_teal"/>
+                            <span class="o_cl_kpi_value" t-esc="k.done"/>
+                            <span>Visits completed</span>
+                        </div>
+                        <div class="o_cl_kpi">
+                            <i class="fa fa-user-times o_cl_i_red"/>
+                            <span class="o_cl_kpi_value"><t t-esc="k.no_show_rate"/>%</span>
+                            <span>No-show rate (30 d)</span>
+                        </div>
+                        <div class="o_cl_kpi">
+                            <i class="fa fa-user-plus o_cl_i_violet"/>
+                            <span class="o_cl_kpi_value" t-esc="k.new_patients"/>
+                            <span>New patients (30 d)</span>
+                        </div>
+                        <div class="o_cl_kpi" t-on-click="() => this.open('clinic_management.action_clinic_lab_request')">
+                            <i class="fa fa-flask o_cl_i_amber"/>
+                            <span class="o_cl_kpi_value" t-esc="k.labs_pending"/>
+                            <span>Pending lab / X-ray</span>
+                        </div>
+                    </section>
+
+                    <section class="o_cl_grid">
+                        <div class="o_cl_card o_cl_span2">
+                            <header><h3>Waiting room</h3><span class="o_cl_muted" t-esc="d.queue.length"/></header>
+                            <div t-if="!d.queue.length" class="o_cl_empty">No patients in the waiting room.</div>
+                            <table t-else="" class="o_cl_table">
+                                <tr t-foreach="d.queue" t-as="q" t-key="q.id">
+                                    <td><span class="o_cl_badge">#<t t-esc="q.number"/></span></td>
+                                    <td><a href="#" t-on-click.prevent="() => this.openAppointment(q.id)" t-esc="q.patient"/></td>
+                                    <td class="o_cl_muted" t-esc="q.doctor"/>
+                                    <td><span t-attf-class="o_cl_pill o_cl_pill_#{q.state}" t-esc="stateLabel(q.state)"/></td>
+                                    <td class="o_cl_muted"><t t-esc="q.wait"/> min</td>
+                                    <td class="text-end">
+                                        <button t-if="q.state == 'arrived'" class="btn btn-sm btn-outline-primary" t-on-click="() => this.callPatient(q.id)"><i class="fa fa-bullhorn"/></button>
+                                    </td>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="o_cl_card">
+                            <header><h3>Still to come today</h3></header>
+                            <div t-if="!d.upcoming.length" class="o_cl_empty">Nothing else booked today.</div>
+                            <table t-else="" class="o_cl_table">
+                                <tr t-foreach="d.upcoming" t-as="u" t-key="u.id">
+                                    <td class="fw-bold" t-esc="u.time"/>
+                                    <td><a href="#" t-on-click.prevent="() => this.openAppointment(u.id)" t-esc="u.patient"/><div class="o_cl_muted small" t-esc="u.doctor"/></td>
+                                    <td class="text-end"><button class="btn btn-sm btn-primary" t-on-click="() => this.checkIn(u.id)">Check in</button></td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="o_cl_card o_cl_span2">
+                            <header><h3>Completed visits - last 14 days</h3></header>
+                            <div class="o_cl_bars">
+                                <div t-foreach="d.visits" t-as="v" t-key="v.day" class="o_cl_bar_col">
+                                    <span class="o_cl_bar_value" t-esc="v.value || ''"/>
+                                    <div class="o_cl_bar_track"><div class="o_cl_bar" t-att-style="barStyle(v.value, d.visits)"/></div>
+                                    <span class="o_cl_bar_label" t-esc="v.day"/>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="o_cl_card">
+                            <header><h3>Top diagnoses (30 d)</h3></header>
+                            <div t-if="!d.top_diagnoses.length" class="o_cl_empty">No diagnoses yet.</div>
+                            <div t-foreach="d.top_diagnoses" t-as="t" t-key="t.code" class="o_cl_share">
+                                <div class="o_cl_share_head"><span t-esc="t.name"/><b t-esc="t.count"/></div>
+                                <div class="o_cl_share_track"><div t-att-style="shareStyle(t.count, d.top_diagnoses)"/></div>
+                            </div>
+                        </div>
+
+                        <div class="o_cl_card o_cl_span2">
+                            <header><h3>Doctors today</h3></header>
+                            <div t-if="!d.doctors.length" class="o_cl_empty">No doctors scheduled today.</div>
+                            <div class="o_cl_doctors">
+                                <div t-foreach="d.doctors" t-as="doc" t-key="doc.id" class="o_cl_doctor">
+                                    <div class="d-flex justify-content-between"><b t-esc="doc.name"/><span class="o_cl_muted"><t t-esc="doc.done"/>/<t t-esc="doc.total"/></span></div>
+                                    <div class="o_cl_muted small" t-esc="doc.specialty"/>
+                                    <div class="o_cl_share_track my-2"><div t-att-style="doctorStyle(doc)"/></div>
+                                    <div class="small">
+                                        <span t-if="doc.current"><i class="fa fa-stethoscope me-1"/><t t-esc="doc.current"/></span>
+                                        <span t-else="" class="o_cl_muted">Available</span>
+                                        <span class="float-end o_cl_muted" t-if="doc.waiting"><i class="fa fa-users me-1"/><t t-esc="doc.waiting"/></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="o_cl_card" t-if="d.is_manager or d.revenue.today or d.revenue.month">
+                            <header><h3>Revenue</h3></header>
+                            <div class="o_cl_money"><span>Today</span><b t-esc="format(d.revenue.today)"/></div>
+                            <div class="o_cl_money"><span>This month</span><b t-esc="format(d.revenue.month)"/></div>
+                            <div class="o_cl_money"><span>Insurer share not claimed</span><b t-esc="format(d.revenue.insurer_unclaimed)"/></div>
+                            <div class="o_cl_money o_cl_link" t-on-click="() => this.open('clinic_management.action_clinic_encounter', {additionalContext: {search_default_to_invoice: 1}})">
+                                <span>Visits to invoice</span><b t-esc="d.revenue.to_invoice"/>
+                            </div>
+                        </div>
+                    </section>
+                </t>
+            </div>
+        </Layout>
+        </div>
+    </t>
+</templates>

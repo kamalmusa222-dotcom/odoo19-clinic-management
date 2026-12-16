@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_clinic_policy_form" model="ir.ui.view">
+        <field name="name">clinic.insurance.policy.form</field>
+        <field name="model">clinic.insurance.policy</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Class A"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="insurer_id" context="{'default_clinic_is_insurer': True, 'default_is_company': True}"/>
+                            <field name="policy_number"/>
+                            <field name="date_end"/>
+                            <field name="requires_approval"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group>
+                            <field name="coverage_percent"/>
+                            <field name="copay_fixed"/>
+                            <field name="max_per_visit"/>
+                            <field name="currency_id" invisible="1"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="covered_type_ids" widget="many2many_checkboxes"/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_clinic_policy_list" model="ir.ui.view">
+        <field name="name">clinic.insurance.policy.list</field>
+        <field name="model">clinic.insurance.policy</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="insurer_id"/>
+                <field name="name"/>
+                <field name="coverage_percent"/>
+                <field name="copay_fixed"/>
+                <field name="max_per_visit"/>
+                <field name="date_end"/>
+                <field name="patient_count"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_clinic_policy" model="ir.actions.act_window">
+        <field name="name">Insurance Policies</field>
+        <field name="res_model">clinic.insurance.policy</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_clinic_insurers" model="ir.actions.act_window">
+        <field name="name">Insurance Companies</field>
+        <field name="res_model">res.partner</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('clinic_is_insurer', '=', True)]</field>
+        <field name="context">{'default_clinic_is_insurer': True, 'default_is_company': True}</field>
+    </record>
+
+    <record id="view_clinic_claim_form" model="ir.ui.view">
+        <field name="name">clinic.insurance.claim.form</field>
+        <field name="model">clinic.insurance.claim</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_load_invoices" type="object" string="Load Invoices" class="btn-primary" invisible="state != 'draft'"/>
+                    <button name="action_submit" type="object" string="Submit to NPHIES" class="btn-primary" invisible="state != 'draft' or not invoice_count"/>
+                    <button name="action_settle" type="object" string="Mark Settled" class="btn-primary" invisible="state != 'submitted'"/>
+                    <button name="action_reject" type="object" string="Rejected" invisible="state != 'submitted'"/>
+                    <button name="action_draft" type="object" string="Reset to Draft" invisible="state not in ('submitted', 'rejected')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,submitted,paid"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoices" type="object" class="oe_stat_button" icon="fa-file-text-o">
+                            <field name="invoice_count" widget="statinfo" string="Invoices"/>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="insurer_id" readonly="state != 'draft'"/>
+                            <label for="date_from" string="Period"/>
+                            <div class="o_row">
+                                <field name="date_from" readonly="state != 'draft'"/> - <field name="date_to" readonly="state != 'draft'"/>
+                            </div>
+                            <field name="submission_ref"/>
+                        </group>
+                        <group>
+                            <field name="amount_total"/>
+                            <field name="amount_paid" readonly="state not in ('submitted', 'paid')"/>
+                            <field name="amount_rejected" invisible="state != 'paid'"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Invoices" name="invoices">
+                            <field name="invoice_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="invoice_date"/>
+                                    <field name="clinic_patient_id"/>
+                                    <field name="ref"/>
+                                    <field name="amount_total" sum="Total"/>
+                                    <field name="payment_state" widget="badge"/>
+                                    <field name="currency_id" column_invisible="True"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Notes" name="notes">
+                            <field name="notes"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_clinic_claim_list" model="ir.ui.view">
+        <field name="name">clinic.insurance.claim.list</field>
+        <field name="model">clinic.insurance.claim</field>
+        <field name="arch" type="xml">
+            <list decoration-muted="state == 'rejected'" decoration-success="state == 'paid'">
+                <field name="name"/>
+                <field name="insurer_id"/>
+                <field name="date_from"/>
+                <field name="date_to"/>
+                <field name="amount_total" sum="Total"/>
+                <field name="amount_paid" sum="Paid"/>
+                <field name="state" widget="badge" decoration-info="state == 'submitted'" decoration-success="state == 'paid'" decoration-danger="state == 'rejected'"/>
+                <field name="currency_id" column_invisible="True"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_clinic_claim" model="ir.actions.act_window">
+        <field name="name">Insurance Claims</field>
+        <field name="res_model">clinic.insurance.claim</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_partner_form_clinic_insurer" model="ir.ui.view">
+        <field name="name">res.partner.form.clinic.insurer</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='category_id']" position="after">
+                <field name="clinic_is_insurer" invisible="not is_company"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

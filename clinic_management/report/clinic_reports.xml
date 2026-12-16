@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_clinic_prescription" model="ir.actions.report">
+        <field name="name">Prescription</field>
+        <field name="model">clinic.prescription</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clinic_management.report_prescription</field>
+        <field name="report_file">clinic_management.report_prescription</field>
+        <field name="print_report_name">'Prescription - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_clinic_prescription"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_clinic_certificate" model="ir.actions.report">
+        <field name="name">Sick Leave / Medical Report</field>
+        <field name="model">clinic.certificate</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clinic_management.report_certificate</field>
+        <field name="report_file">clinic_management.report_certificate</field>
+        <field name="print_report_name">'%s - %s' % (object.name, object.patient_id.name)</field>
+        <field name="binding_model_id" ref="model_clinic_certificate"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_clinic_lab" model="ir.actions.report">
+        <field name="name">Results Report</field>
+        <field name="model">clinic.lab.request</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clinic_management.report_lab</field>
+        <field name="report_file">clinic_management.report_lab</field>
+        <field name="print_report_name">'Results - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_clinic_lab_request"/>
+        <field name="binding_type">report</field>
+    </record>
+    <record id="action_report_clinic_visit" model="ir.actions.report">
+        <field name="name">Visit Summary</field>
+        <field name="model">clinic.encounter</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clinic_management.report_visit</field>
+        <field name="report_file">clinic_management.report_visit</field>
+        <field name="print_report_name">'Visit - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_clinic_encounter"/>
+        <field name="binding_type">report</field>
+        <field name="group_ids" eval="[(4, ref('clinic_management.group_clinic_nurse')), (4, ref('clinic_management.group_clinic_doctor'))]"/>
+    </record>
+    <record id="action_report_clinic_appointment" model="ir.actions.report">
+        <field name="name">Appointment Card</field>
+        <field name="model">clinic.appointment</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">clinic_management.report_appointment</field>
+        <field name="report_file">clinic_management.report_appointment</field>
+        <field name="print_report_name">'Appointment - %s' % object.name</field>
+        <field name="binding_model_id" ref="model_clinic_appointment"/>
+        <field name="binding_type">report</field>
+    </record>
+</odoo>

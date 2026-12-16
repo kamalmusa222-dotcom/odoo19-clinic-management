@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_clinic_doctor_form" model="ir.ui.view">
+        <field name="name">clinic.doctor.form</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_appointments" type="object" class="oe_stat_button" icon="fa-calendar">
+                            <field name="today_count" widget="statinfo" string="Today"/>
+                        </button>
+                    </div>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+                    <field name="image_1920" widget="image" class="oe_avatar" options="{'preview_image': 'image_128'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="e.g. Dr. Sara Al-Otaibi"/></h1>
+                        <field name="title" placeholder="Consultant / Specialist"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="specialty_id"/>
+                            <field name="license_no"/>
+                            <field name="user_id"/>
+                            <field name="room_id"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                        </group>
+                        <group>
+                            <field name="consultation_product_id"/>
+                            <field name="consultation_fee" widget="monetary" invisible="not consultation_product_id"/>
+                            <field name="follow_up_product_id"/>
+                            <field name="follow_up_fee" widget="monetary" invisible="not follow_up_product_id"/>
+                            <field name="slot_duration"/>
+                            <field name="tz"/>
+                            <field name="offers_teleconsult"/>
+                            <field name="website_published"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Weekly Schedule" name="schedule">
+                            <field name="schedule_ids">
+                                <list editable="bottom">
+                                    <field name="weekday"/>
+                                    <field name="hour_from" widget="float_time"/>
+                                    <field name="hour_to" widget="float_time"/>
+                                    <field name="room_id"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Leaves" name="leaves">
+                            <field name="leave_ids">
+                                <list editable="bottom">
+                                    <field name="date_from"/>
+                                    <field name="date_to"/>
+                                    <field name="reason"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Profile" name="profile">
+                            <group>
+                                <field name="languages"/>
+                                <field name="signature" widget="image" options="{'size': [200, 80]}"/>
+                            </group>
+                            <field name="bio" placeholder="Short biography shown on the booking page"/>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_clinic_doctor_list" model="ir.ui.view">
+        <field name="name">clinic.doctor.list</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="title"/>
+                <field name="specialty_id"/>
+                <field name="room_id"/>
+                <field name="consultation_fee"/>
+                <field name="slot_duration"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="today_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_clinic_doctor_kanban" model="ir.ui.view">
+        <field name="name">clinic.doctor.kanban</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card" class="flex-row">
+                        <aside class="me-3">
+                            <field name="image_128" widget="image" options="{'img_class': 'rounded-circle', 'size': [64, 64]}"/>
+                        </aside>
+                        <main>
+                            <field name="name" class="fw-bold fs-5"/>
+                            <field name="title" class="text-muted"/>
+                            <field name="specialty_id" class="badge text-bg-info mt-1"/>
+                            <div class="mt-2 text-muted"><i class="fa fa-calendar me-1"/>Today: <field name="today_count"/></div>
+                        </main>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_clinic_doctor_search" model="ir.ui.view">
+        <field name="name">clinic.doctor.search</field>
+        <field name="model">clinic.doctor</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="specialty_id"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <filter name="group_specialty" string="Specialty" context="{'group_by': 'specialty_id'}"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_clinic_doctor" model="ir.actions.act_window">
+        <field name="name">Doctors</field>
+        <field name="res_model">clinic.doctor</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Add your first doctor</p>
+            <p>Set the specialty, consultation fee and weekly schedule: online booking offers only free slots inside the schedule.</p>
+        </field>
+    </record>
+</odoo>

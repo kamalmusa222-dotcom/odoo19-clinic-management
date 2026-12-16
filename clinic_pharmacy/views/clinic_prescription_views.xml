@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_clinic_prescription_form_pharmacy" model="ir.ui.view">
+        <field name="name">clinic.prescription.form.pharmacy</field>
+        <field name="model">clinic.prescription</field>
+        <field name="inherit_id" ref="clinic_management.view_clinic_prescription_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[hasclass('oe_title')]" position="before">
+                <div class="oe_button_box" name="button_box">
+                    <button name="action_open_pharmacy_prescription" type="object" class="oe_stat_button" icon="fa-medkit"
+                            invisible="not pharmacy_prescription_id" groups="pharmacy_management.group_pharmacy_assistant">
+                        <div class="o_stat_info">
+                            <span class="o_stat_text">Pharmacy</span>
+                            <field name="pharmacy_state" class="o_stat_value"/>
+                        </div>
+                    </button>
+                </div>
+            </xpath>
+            <xpath expr="//field[@name='diagnosis']" position="after">
+                <field name="pharmacy_prescription_id" invisible="not pharmacy_prescription_id" groups="pharmacy_management.group_pharmacy_assistant"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

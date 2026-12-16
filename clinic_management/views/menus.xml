@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_clinic_root" name="Clinic" web_icon="clinic_management,static/description/icon.png" sequence="24"
+              groups="clinic_management.group_clinic_receptionist"/>
+
+    <menuitem id="menu_clinic_dashboard" name="Dashboard" parent="menu_clinic_root" action="action_clinic_dashboard" sequence="1"/>
+
+    <menuitem id="menu_clinic_reception" name="Reception" parent="menu_clinic_root" sequence="10"/>
+    <menuitem id="menu_clinic_appointments" name="Appointments" parent="menu_clinic_reception" action="action_clinic_appointment" sequence="10"/>
+    <menuitem id="menu_clinic_queue" name="Today's Queue" parent="menu_clinic_reception" action="action_clinic_queue" sequence="20"/>
+    <menuitem id="menu_clinic_patients" name="Patients" parent="menu_clinic_reception" action="action_clinic_patient" sequence="30"/>
+    <menuitem id="menu_clinic_queue_screen" name="Calling Screen" parent="menu_clinic_reception" action="action_clinic_queue_screen" sequence="40"/>
+    <menuitem id="menu_clinic_booking_page" name="Online Booking Page" parent="menu_clinic_reception" action="action_clinic_booking_page" sequence="50"/>
+
+    <menuitem id="menu_clinic_medical" name="Medical" parent="menu_clinic_root" sequence="20"/>
+    <menuitem id="menu_clinic_encounters" name="Visits" parent="menu_clinic_medical" action="action_clinic_encounter" sequence="10"/>
+    <menuitem id="menu_clinic_prescriptions" name="Prescriptions" parent="menu_clinic_medical" action="action_clinic_prescription" sequence="20"
+              groups="clinic_management.group_clinic_nurse,clinic_management.group_clinic_doctor"/>
+    <menuitem id="menu_clinic_labs" name="Lab &amp; Radiology" parent="menu_clinic_medical" action="action_clinic_lab_request" sequence="30"/>
+    <menuitem id="menu_clinic_certificates" name="Sick Leaves &amp; Reports" parent="menu_clinic_medical" action="action_clinic_certificate" sequence="40"/>
+
+    <menuitem id="menu_clinic_billing" name="Billing" parent="menu_clinic_root" sequence="30"/>
+    <menuitem id="menu_clinic_invoices" name="Invoices" parent="menu_clinic_billing" action="action_clinic_invoices" sequence="10"/>
+    <menuitem id="menu_clinic_claims" name="Insurance Claims" parent="menu_clinic_billing" action="action_clinic_claim" sequence="20"
+              groups="clinic_management.group_clinic_accountant"/>
+    <menuitem id="menu_clinic_subscriptions" name="Patient Packages" parent="menu_clinic_billing" action="action_clinic_subscription" sequence="30"/>
+
+    <menuitem id="menu_clinic_reporting" name="Reporting" parent="menu_clinic_root" sequence="40"
+              groups="clinic_management.group_clinic_manager"/>
+    <menuitem id="menu_clinic_report_visits" name="Visits Analysis" parent="menu_clinic_reporting" action="action_clinic_encounter" sequence="10"/>
+    <menuitem id="menu_clinic_report_diagnosis" name="Diagnosis Analysis" parent="menu_clinic_reporting" action="action_clinic_diagnosis_analysis" sequence="20"/>
+
+    <menuitem id="menu_clinic_config" name="Configuration" parent="menu_clinic_root" sequence="90"
+              groups="clinic_management.group_clinic_manager,clinic_management.group_clinic_accountant"/>
+    <menuitem id="menu_clinic_settings" name="Settings" parent="menu_clinic_config" action="action_clinic_settings" sequence="1"
+              groups="clinic_management.group_clinic_manager"/>
+    <menuitem id="menu_clinic_doctors" name="Doctors" parent="menu_clinic_config" action="action_clinic_doctor" sequence="10"
+              groups="clinic_management.group_clinic_manager"/>
+    <menuitem id="menu_clinic_specialties" name="Specialties" parent="menu_clinic_config" action="action_clinic_specialty" sequence="20"
+              groups="clinic_management.group_clinic_manager"/>
+    <menuitem id="menu_clinic_rooms" name="Rooms" parent="menu_clinic_config" action="action_clinic_room" sequence="30"
+              groups="clinic_management.group_clinic_manager"/>
+    <menuitem id="menu_clinic_services" name="Services &amp; Prices" parent="menu_clinic_config" action="action_clinic_services" sequence="40"
+              groups="clinic_management.group_clinic_manager"/>
+    <menuitem id="menu_clinic_medicines" name="Medicines" parent="menu_clinic_config" action="action_clinic_medicines" sequence="45"
+              groups="clinic_management.group_clinic_manager"/>
+    <menuitem id="menu_clinic_packages" name="Treatment Packages" parent="menu_clinic_config" action="action_clinic_package" sequence="50"
+              groups="clinic_management.group_clinic_manager"/>
+    <menuitem id="menu_clinic_lab_tests" name="Lab &amp; Radiology Tests" parent="menu_clinic_config" action="action_clinic_lab_test" sequence="60"
+              groups="clinic_management.group_clinic_manager"/>
+    <menuitem id="menu_clinic_icd" name="ICD-10 Codes" parent="menu_clinic_config" action="action_clinic_icd" sequence="70"
+              groups="clinic_management.group_clinic_manager"/>
+    <menuitem id="menu_clinic_allergies" name="Allergies" parent="menu_clinic_config" action="action_clinic_allergy" sequence="80"
+              groups="clinic_management.group_clinic_manager"/>
+    <menuitem id="menu_clinic_insurers" name="Insurance Companies" parent="menu_clinic_config" action="action_clinic_insurers" sequence="90"/>
+    <menuitem id="menu_clinic_policies" name="Insurance Policies" parent="menu_clinic_config" action="action_clinic_policy" sequence="95"/>
+</odoo>
